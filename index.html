@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verve &amp; Ledger — Local Preview</title>
+  <style>
+    :root{color-scheme:light;--ink:#241916;--muted:#705d56;--paper:#fff8f6;--card:#fff;--line:#dec0b8;--terra:#973311;--green:#396759}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:0 auto;padding:48px 24px}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,5vw,3.5rem);margin:0 0 12px}p{color:var(--muted)}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:36px}.badge{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--green);background:#fff}.group{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{display:block;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}.card:hover{border-color:var(--terra);transform:translateY(-1px)}.card strong{display:block}.card span{color:var(--muted);font-size:14px}.api{font:13px/1.5 ui-monospace,monospace;background:#241916;color:#ffece7;padding:18px;border-radius:12px;overflow:auto}footer{margin-top:40px;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body><main>
+  <div class="top"><div><h1>Verve &amp; Ledger</h1><p>Local preview of the Stitch screens. Choose a desktop or mobile layout.</p></div><div id="api-status" class="badge">Checking local API…</div></div>
+  <section class="group"><h2>Web screens</h2><div class="grid">
+    <a class="card" href="/dashboard_page/code.html"><strong>Dashboard</strong><span>Agency landing and contact form</span></a>
+    <a class="card" href="/explore_services/code.html"><strong>Explore services</strong><span>Search and filter services</span></a>
+    <a class="card" href="/graphic_design_service_detail/code.html"><strong>Graphic design detail</strong><span>Service tiers and booking</span></a>
+    <a class="card" href="/itr_gst_return_service_detail/code.html"><strong>ITR / GST detail</strong><span>Accounting services and booking</span></a>
+    <a class="card" href="/order_confirmation_tracking/code.html"><strong>Order tracking</strong><span>Order status and payment mockup</span></a>
+    <a class="card" href="/user_portfolio_page/code.html"><strong>Portfolio</strong><span>Client work and case studies</span></a>
+  </div></section>
+  <section class="group"><h2>Mobile screens</h2><div class="grid">
+    <a class="card" href="/dashboard_mobile/code.html"><strong>Dashboard mobile</strong><span>Responsive mobile landing</span></a>
+    <a class="card" href="/explore_services_mobile/code.html"><strong>Explore services mobile</strong><span>Mobile service browser</span></a>
+    <a class="card" href="/graphic_design_detail_mobile/code.html"><strong>Graphic design mobile</strong><span>Mobile service tiers and booking</span></a>
+    <a class="card" href="/itr_gst_return_detail_mobile/code.html"><strong>ITR / GST mobile</strong><span>Mobile accounting booking</span></a>
+    <a class="card" href="/order_tracking_mobile/code.html"><strong>Order tracking mobile</strong><span>Mobile order and payment mockup</span></a>
+    <a class="card" href="/user_portfolio_mobile/code.html"><strong>Portfolio mobile</strong><span>Mobile case studies</span></a>
+  </div></section>
+  <section class="group"><h2>Backend check</h2><div id="api-info" class="api">GET /api/health<br>POST /api/requests (inquiry or booking)</div></section>
+  <footer>Local starter backend stores submitted inquiries and bookings in data/requests.jsonl.</footer>
+</main><script>
+fetch('/api/health').then(r=>r.json()).then(data=>{document.getElementById('api-status').textContent='API '+data.status;}).catch(()=>{document.getElementById('api-status').textContent='API unavailable';});
+</script></body></html>

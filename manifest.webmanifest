@@ -1,0 +1,16 @@
+{
+  "name": "Hisaab & Build",
+  "short_name": "Hisaab & Build",
+  "description": "Tax, GST & Accounting, Digital Marketing, Material Trading & Supply, and Project Engineering.",
+  "start_url": "/dashboard/DashboardPage.html",
+  "display": "standalone",
+  "background_color": "#FCF8F5",
+  "theme_color": "#9A3412",
+  "icons": [
+    {
+      "src": "/assets/hisaab-build-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

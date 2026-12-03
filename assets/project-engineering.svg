@@ -1,11 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="20" fill="#FFF1ED"/>
-  <rect x="8" y="8" width="112" height="112" rx="14" fill="#FFFFFF" stroke="#DEC0B8" stroke-width="2"/>
-  <path d="M28 84H100" stroke="#973311" stroke-width="4" stroke-linecap="round"/>
-  <path d="M38 84V44L64 30L90 44V84" stroke="#241916" stroke-width="3.5" stroke-linejoin="round" fill="#F9E4DE"/>
-  <rect x="52" y="56" width="24" height="28" rx="2" fill="#FFFFFF" stroke="#973311" stroke-width="3"/>
-  <path d="M36 96H92" stroke="#396759" stroke-width="3" stroke-linecap="round"/>
-  <path d="M44 91V101M64 91V101M84 91V101" stroke="#396759" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="94" cy="36" r="14" fill="#973311"/>
-  <path d="M89 36L92.5 39.5L99.5 32.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Project Engineering icon">
+  <defs>
+    <linearGradient id="peCard" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4EF"/>
+      <stop offset="100%" stop-color="#FBE3DA"/>
+    </linearGradient>
+    <linearGradient id="peWallLeft" x1="34" y1="48" x2="64" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#973311"/>
+    </linearGradient>
+    <linearGradient id="peWallRight" x1="64" y1="48" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#396759"/>
+      <stop offset="100%" stop-color="#22443A"/>
+    </linearGradient>
+    <linearGradient id="peRoof" x1="32" y1="30" x2="96" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE9E4"/>
+      <stop offset="100%" stop-color="#DEC0B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="22" fill="url(#peCard)"/>
+  <ellipse cx="64" cy="100" rx="34" ry="7" fill="#D6B5AC" opacity="0.45"/>
+  <!-- Isometric Industrial Structure -->
+  <path d="M34 52L64 67V98L34 83V52Z" fill="url(#peWallLeft)"/>
+  <path d="M94 52L64 67V98L94 83V52Z" fill="url(#peWallRight)"/>
+  <path d="M64 34L96 50L64 67L32 50L64 34Z" fill="url(#peRoof)" stroke="#973311" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Crane / Structural Truss Detail -->
+  <path d="M44 69V86M53 74V91" stroke="#FFECE7" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M74 74L85 69V81L74 86V74Z" fill="#B9EAD8" opacity="0.9"/>
+  <!-- Safety / QA Badge -->
+  <circle cx="94" cy="34" r="14" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M88.5 34L92.2 37.8L99.5 30.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

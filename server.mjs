@@ -28,6 +28,7 @@ const screens = {
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf',
   '.txt': 'text/plain; charset=utf-8', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -87,11 +88,12 @@ function buildSubserviceLookup(catalog) {
 async function loadOrders() {
   try {
     const raw = await readFile(ordersFile, 'utf8');
-    return JSON.parse(raw);
+    const list = JSON.parse(raw);
+    return list.map((o) => (o.id === 'req_demo_0418' ? { ...o, orderNumber: 'HB-2026-0418' } : o));
   } catch {
     const seeded = [{
       id: 'req_demo_0418',
-      orderNumber: 'VL-2026-0418',
+      orderNumber: 'HB-2026-0418',
       type: 'booking',
       email: 'aarav@northstarstudio.in',
       name: 'Aarav Mehta',
@@ -184,7 +186,7 @@ const server = createServer(async (req, res) => {
 
   try {
     if (p === '/api/health' && req.method === 'GET') {
-      return send(res, 200, { status: 'ok', service: 'verve-ledger-local-api' });
+      return send(res, 200, { status: 'ok', service: 'hisaab-build-local-api' });
     }
 
     if (p === '/api/catalog' && req.method === 'GET') {
@@ -212,9 +214,9 @@ const server = createServer(async (req, res) => {
       const identifier = String(body.email || body.identifier || '').trim().toLowerCase();
       if (!identifier || identifier.length < 4) return send(res, 400, { error: 'Enter a valid email or mobile number.' });
       const catalog = await loadCatalog();
-      const matchedSpecialist = (catalog.specialists || []).find((s) => `${s.firstName.toLowerCase()}@verveandledger.in` === identifier || s.id === identifier);
+      const matchedSpecialist = (catalog.specialists || []).find((s) => `${s.firstName.toLowerCase()}@hisaabandbuild.in` === identifier || `${s.firstName.toLowerCase()}@verveandledger.in` === identifier || s.id === identifier);
       const code = String(Math.floor(100000 + Math.random() * 900000));
-      otpStore.set(identifier, { code, role: matchedSpecialist || identifier === 'admin@verveandledger.in' ? 'admin' : 'client', specialistName: matchedSpecialist ? matchedSpecialist.name : '', expiresAt: Date.now() + 10 * 60_000 });
+      otpStore.set(identifier, { code, role: matchedSpecialist || identifier === 'admin@hisaabandbuild.in' || identifier === 'admin@verveandledger.in' ? 'admin' : 'client', specialistName: matchedSpecialist ? matchedSpecialist.name : '', expiresAt: Date.now() + 10 * 60_000 });
       return send(res, 200, { ok: true, identifier, devOtp: code, message: 'Verification code generated (local dev OTP shown below).' });
     }
 
@@ -226,7 +228,7 @@ const server = createServer(async (req, res) => {
       let role = 'client';
       let specialistName = '';
 
-      if (adminPasskey && adminPasskey === 'VL-ADMIN-2026') {
+      if (adminPasskey && (adminPasskey === 'HB-ADMIN-2026' || adminPasskey === 'VL-ADMIN-2026')) {
         role = 'admin';
       } else {
         const entry = otpStore.get(identifier);
@@ -239,7 +241,7 @@ const server = createServer(async (req, res) => {
       }
 
       const token = randomBytes(24).toString('hex');
-      const session = { token, email: identifier || 'admin@verveandledger.in', role, specialistName, createdAt: new Date().toISOString() };
+      const session = { token, email: identifier || 'admin@hisaabandbuild.in', role, specialistName, createdAt: new Date().toISOString() };
       sessionStore.set(token, session);
       return send(res, 200, { ok: true, ...session });
     }
@@ -361,7 +363,7 @@ const server = createServer(async (req, res) => {
       const seq = String(orders.length + 419).padStart(4, '0');
       const record = {
         id: `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
-        orderNumber: `VL-2026-${seq}`,
+        orderNumber: `HB-2026-${seq}`,
         type,
         email,
         name: typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '',
@@ -398,7 +400,8 @@ const server = createServer(async (req, res) => {
 
     const reqMatch = p.match(/^\/api\/requests\/([^/]+)$/);
     if (reqMatch && req.method === 'GET') {
-      const lookup = decodeURIComponent(reqMatch[1]).toLowerCase();
+      const rawLookup = decodeURIComponent(reqMatch[1]).toLowerCase();
+      const lookup = rawLookup === 'vl-2026-0418' || rawLookup === 'hb-2026-0418' ? 'req_demo_0418' : rawLookup;
       const orders = await loadOrders();
       const found = orders.find((o) => o.id.toLowerCase() === lookup || (o.orderNumber || '').toLowerCase() === lookup);
       if (!found) return send(res, 404, { error: 'Order not found.' });
@@ -504,4 +507,4 @@ const server = createServer(async (req, res) => {
 });
 
 const port = Number(process.env.PORT || 4173);
-server.listen(port, '127.0.0.1', () => console.log(`Verve & Ledger local app: http://localhost:${port}`));
+server.listen(port, '127.0.0.1', () => console.log(`Hisaab & Build local app: http://localhost:${port}`));

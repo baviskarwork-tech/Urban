@@ -1,7 +1,9 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verve &amp; Ledger Mobile — Brand, Tax &amp; GST, Material Trading &amp; Engineering</title>
+  <title>Hisaab &amp; Build Mobile — Brand, Tax &amp; GST, Material Trading &amp; Engineering</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9A3412">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -10,11 +12,11 @@
       theme: {
         extend: {
           colors: {
-            'accent-amber': '#D97706', 'light-primary': '#973311', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#B84A27',
-            'light-secondary': '#396759', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#B9EAD8',
-            'light-tertiary': '#005C7A', 'light-on-tertiary-container': '#E1F3FF',
-            'light-surface': '#FFF8F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#FFF1ED',
-            'light-on-surface': '#241916', 'light-on-surface-variant': '#57423C', 'light-outline-variant': '#DEC0B8',
+            'accent-amber': '#D97706', 'light-primary': '#9A3412', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#7C2D12',
+            'light-secondary': '#1F5E4B', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#D1FAE5',
+            'light-tertiary': '#0B556E', 'light-on-tertiary-container': '#E0F2FE',
+            'light-surface': '#FCF8F5', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F9F1EC',
+            'light-on-surface': '#1F1815', 'light-on-surface-variant': '#5E4D47', 'light-outline-variant': '#E5D3CB',
           },
           borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
           spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px' },
@@ -32,8 +34,8 @@
   <div class="max-w-md mx-auto min-h-screen flex flex-col pb-24">
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-2">
       <a href="#about" class="flex items-center gap-2 min-w-0">
-        <img src="/assets/verve-ledger-logo.svg" alt="Verve &amp; Ledger" class="w-8 h-8 rounded shrink-0">
-        <span class="font-title text-title-md text-light-on-surface truncate">Verve &amp; Ledger</span>
+        <img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-8 h-8 rounded shrink-0">
+        <span class="font-title text-title-md text-light-on-surface truncate">Hisaab <span class="text-light-primary">&amp;</span> Build</span>
       </a>
       <div class="flex items-center gap-1.5">
         <select data-location-select aria-label="Hub" class="max-w-[92px] text-label-sm rounded border border-light-outline-variant bg-light-surface-container-low py-1 px-1.5">
@@ -90,7 +92,7 @@
 
       <!-- PROMISE -->
       <section id="promise" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
-        <h2 class="font-headline text-title-lg text-light-on-surface">Verve &amp; Ledger Promise</h2>
+        <h2 class="font-headline text-title-lg text-light-on-surface">Hisaab &amp; Build Promise</h2>
         <div id="promise-grid" class="grid grid-cols-1 gap-2"></div>
       </section>
 
@@ -184,8 +186,16 @@
           return !q || text.indexOf(q) !== -1;
         });
 
+        var pillarLeftBorders = {
+          'digital-marketing': 'border-l-4 border-l-[#9A3412]',
+          'tax-gst-accounting': 'border-l-4 border-l-[#1F5E4B]',
+          'material-trading': 'border-l-4 border-l-[#0B556E]',
+          'project-engineering': 'border-l-4 border-l-[#D97706]'
+        };
+
         grid.innerHTML = list.map(function (svc) {
-          return '<div data-service-card="' + svc.key + '" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col gap-2">' +
+          var lb = pillarLeftBorders[svc.key] || 'border-l-4 border-l-[#9A3412]';
+          return '<div data-service-card="' + svc.key + '" class="vl-card-hover ' + lb + ' bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col gap-2">' +
             '<div class="flex items-center justify-between gap-2">' +
               '<button type="button" data-pick-main="' + svc.key + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0">' +
                 '<img src="' + svc.image + '" alt="' + App.escapeHtml(svc.title) + '" class="w-12 h-12 object-contain rounded bg-light-surface-container-lowest border border-light-outline-variant p-1 shrink-0">' +

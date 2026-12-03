@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="Verve &amp; Ledger logo">
-  <rect width="36" height="36" rx="8" fill="#973311"/>
-  <path d="M18 8.25L27.25 13.5L18 18.75L8.75 13.5L18 8.25Z" fill="#FFFFFF"/>
-  <path d="M8.75 18.25L18 23.5L27.25 18.25" stroke="#FFECE7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M8.75 22.75L18 28L27.25 22.75" stroke="#B9EAD8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="Verve &amp; Ledger 4-pillar logo">
+  <defs>
+    <linearGradient id="vlBg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A83A15"/>
+      <stop offset="100%" stop-color="#7F280B"/>
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="8" fill="url(#vlBg)"/>
+  <path d="M18 6.5L27 11.4L18 16.3L9 11.4L18 6.5Z" fill="#FFFFFF"/>
+  <path d="M9 15.6L18 20.5L27 15.6" stroke="#FFECE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 19.7L18 24.6L27 19.7" stroke="#B9EAD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 23.8L18 28.7L27 23.8" stroke="#7DD1FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="8" r="2.2" fill="#FBBF24"/>
 </svg>

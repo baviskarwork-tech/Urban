@@ -1,4 +1,4 @@
-/* Verve & Ledger Shared Motion, Dark Theme, and Component Styles */
+/* Verve & Ledger Shared Motion, Selective Warm Elevation, Dark Theme, and Component Styles */
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -14,6 +14,57 @@
   vertical-align: middle;
 }
 
+/* Frosted Glass Sticky Header + Scrolled Elevation */
+header.sticky {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  transition: box-shadow 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms ease-out;
+}
+header.sticky.is-scrolled {
+  box-shadow: 0 4px 18px -4px rgba(31, 24, 21, 0.09);
+}
+
+/* Selective Warm Elevation on Interactive Cards */
+.vl-card-hover {
+  transition:
+    transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 160ms ease-out;
+}
+.vl-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -8px rgba(154, 52, 18, 0.14), 0 2px 6px -1px rgba(31, 24, 21, 0.05);
+}
+
+.vl-elevated {
+  box-shadow: 0 12px 32px -8px rgba(36, 25, 22, 0.14), 0 2px 8px -2px rgba(36, 25, 22, 0.06);
+}
+
+/* Scroll Reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 260ms cubic-bezier(0.2, 0, 0, 1),
+    transform 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bundle Badge Pop */
+@keyframes bundlePop {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.vl-pop {
+  animation: bundlePop 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Sub-Services Accordion */
 .subservices-accordion {
   display: grid;
   grid-template-rows: 0fr;
@@ -87,66 +138,79 @@
   animation: subTileEnter 220ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
-/* Dark theme mappings aligned to verve_ledger_design_system.md dark tokens */
+/* Dark theme mappings aligned to Hisaab & Build Palette A */
 html.dark body,
 html.dark .bg-light-surface {
-  background-color: #1B110E !important;
-  color: #F4DED8 !important;
+  background-color: #14100E !important;
+  color: #F4ECE7 !important;
 }
 
 html.dark .bg-light-surface-container-lowest {
-  background-color: #160C09 !important;
+  background-color: #1C1613 !important;
+}
+
+html.dark header.sticky {
+  background-color: rgba(20, 16, 14, 0.90) !important;
 }
 
 html.dark .bg-light-surface-container-low {
-  background-color: #241916 !important;
+  background-color: #241D1A !important;
 }
 
 html.dark .bg-light-surface-container {
-  background-color: #281D1A !important;
+  background-color: #2D2420 !important;
 }
 
 html.dark .bg-light-surface-variant {
-  background-color: #3F322E !important;
+  background-color: #3D312B !important;
 }
 
 html.dark .border-light-outline-variant {
-  border-color: #57423C !important;
+  border-color: #4D3E37 !important;
 }
 
 html.dark .text-light-on-surface,
 html.dark .text-light-on-background {
-  color: #F4DED8 !important;
+  color: #F4ECE7 !important;
 }
 
 html.dark .text-light-on-surface-variant {
-  color: #DEC0B8 !important;
+  color: #D7C5BD !important;
 }
 
 html.dark .text-light-primary {
-  color: #FFB59F !important;
+  color: #FB923C !important;
 }
 
 html.dark .text-light-secondary {
-  color: #A0D1BF !important;
+  color: #6EE7B7 !important;
 }
 
 html.dark .text-light-tertiary {
-  color: #7DD1FA !important;
+  color: #7DD3FC !important;
 }
 
 html.dark .bg-light-secondary-container {
-  background-color: #204F42 !important;
-  color: #A0D1BF !important;
+  background-color: #143F32 !important;
+  color: #6EE7B7 !important;
 }
 
 html.dark .text-light-on-secondary-container {
-  color: #A0D1BF !important;
+  color: #6EE7B7 !important;
 }
 
 html.dark .bg-light-on-tertiary-container {
-  background-color: #003547 !important;
-  color: #7DD1FA !important;
+  background-color: #0B3647 !important;
+  color: #7DD3FC !important;
+}
+
+html.dark header.sticky.is-scrolled {
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .vl-card-hover:hover {
+  background-color: #2D211D !important;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
 }
 
 html.dark input,
@@ -155,6 +219,21 @@ html.dark textarea {
   background-color: #241916 !important;
   color: #F4DED8 !important;
   border-color: #57423C !important;
+}
+
+/* Reduced Motion Accessibility Guard */
+@media (prefers-reduced-motion: reduce) {
+  .vl-card-hover,
+  .subservices-accordion,
+  [data-reveal],
+  .portfolio-marquee-track,
+  .portfolio-grid-reveal,
+  .vl-pop {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }
 
 @media print {

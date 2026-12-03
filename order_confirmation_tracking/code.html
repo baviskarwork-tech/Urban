@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Confirmation &amp; Live Tracking — Verve &amp; Ledger</title>
+  <title>Order Confirmation &amp; Live Tracking — Hisaab &amp; Build</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -10,10 +10,10 @@
       theme: {
         extend: {
           colors: {
-            'light-primary': '#973311', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#B84A27',
-            'light-secondary': '#396759', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#B9EAD8',
-            'light-surface': '#FFF8F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#FFF1ED', 'light-surface-container': '#FFE9E4',
-            'light-on-surface': '#241916', 'light-on-surface-variant': '#57423C', 'light-outline-variant': '#DEC0B8',
+            'light-primary': '#9A3412', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#7C2D12',
+            'light-secondary': '#1F5E4B', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#D1FAE5',
+            'light-surface': '#FCF8F5', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F9F1EC', 'light-surface-container': '#F4E6DF',
+            'light-on-surface': '#1F1815', 'light-on-surface-variant': '#5E4D47', 'light-outline-variant': '#E5D3CB',
           },
           borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
           spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
@@ -32,8 +32,8 @@
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
         <a href="../dashboard/DashboardPage.html#about" class="flex items-center gap-gutter-sm shrink-0">
-          <img src="/assets/verve-ledger-logo.svg" alt="Verve &amp; Ledger" class="w-9 h-9 rounded shrink-0">
-          <span class="font-title text-title-lg text-light-on-surface shrink-0">Verve &amp; Ledger</span>
+          <img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-9 h-9 rounded shrink-0">
+          <span class="font-title text-title-lg text-light-on-surface shrink-0">Hisaab <span class="text-light-primary">&amp;</span> Build</span>
         </a>
         <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-lg">
           <a href="../dashboard/DashboardPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">About</a>
@@ -61,7 +61,7 @@
           <span>Back to Dashboard</span>
         </a>
         <div class="flex gap-2 w-full sm:w-auto">
-          <input id="order-lookup-input" type="text" placeholder="Lookup Order # (e.g. VL-2026-0418 or req_...)" class="flex-1 sm:w-72 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm font-mono">
+          <input id="order-lookup-input" type="text" placeholder="Lookup Order # (e.g. HB-2026-0418 or req_...)" class="flex-1 sm:w-72 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm font-mono">
           <button id="order-lookup-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Lookup Order</button>
         </div>
       </div>
@@ -73,7 +73,7 @@
           </span>
           <div class="flex flex-col gap-gutter-xs">
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <span id="order-number-badge" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Order #VL-2026-0418</span>
+              <span id="order-number-badge" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Order #HB-2026-0418</span>
               <span id="order-status-pill" class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-sm">Loading…</span>
             </div>
             <h1 id="order-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Order Summary</h1>
@@ -136,7 +136,7 @@
 
     <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm">
-        <span class="text-light-on-surface-variant">© 2026 Verve &amp; Ledger Advisory • Order &amp; Document Portal.</span>
+        <span class="text-light-on-surface-variant">© 2026 Hisaab &amp; Build • Order &amp; Document Portal.</span>
         <div class="flex items-center gap-4">
           <a href="../dashboard/DashboardPage.html#about" class="hover:text-light-primary">Dashboard</a>
           <a href="/portal" class="hover:text-light-primary">Client Portal</a>

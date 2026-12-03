@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="Verve &amp; Ledger logo">
+  <rect width="36" height="36" rx="8" fill="#973311"/>
+  <path d="M18 8.25L27.25 13.5L18 18.75L8.75 13.5L18 8.25Z" fill="#FFFFFF"/>
+  <path d="M8.75 18.25L18 23.5L27.25 18.25" stroke="#FFECE7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.75 22.75L18 28L27.25 22.75" stroke="#B9EAD8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

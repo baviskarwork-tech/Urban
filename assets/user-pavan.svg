@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Pavan Tungar profile portrait">
+  <rect width="120" height="120" fill="#FAF0EC"/>
+  <circle cx="60" cy="60" r="56" fill="#F4E6E0"/>
+  <path d="M22 120C24 94 39 84 60 84C81 84 96 94 98 120H22Z" fill="#973311"/>
+  <path d="M46 84L60 98L74 84H46Z" fill="#EDE0D9"/>
+  <path d="M51 74H69V86C69 90 65 93 60 93C55 93 51 90 51 86V74Z" fill="#CE9775"/>
+  <ellipse cx="60" cy="52" rx="18.5" ry="22.5" fill="#D9A381"/>
+  <path d="M41 49C40 31 50 23 62 24C74 25 80 34 79 49C75 38 66 34 57 35C48 36 44 41 41 49Z" fill="#1F1714"/>
+  <circle cx="52" cy="51" r="1.8" fill="#241916"/>
+  <circle cx="68" cy="51" r="1.8" fill="#241916"/>
+  <path d="M48 45.5C50 44 53 44 55 45.5" stroke="#1F1714" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M65 45.5C67 44 70 44 72 45.5" stroke="#1F1714" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M54 62.5C57 65.5 63 65.5 66 62.5" stroke="#7A422B" stroke-width="2" stroke-linecap="round"/>
+</svg>

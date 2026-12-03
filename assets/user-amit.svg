@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Amit Chalke profile portrait">
+  <rect width="120" height="120" fill="#FAF0EC"/>
+  <circle cx="60" cy="60" r="56" fill="#F4E6E0"/>
+  <path d="M22 120C24 94 39 84 60 84C81 84 96 94 98 120H22Z" fill="#443632"/>
+  <path d="M47 84L60 100L73 84H47Z" fill="#F4DED8"/>
+  <path d="M51 74H69V86C69 90 65 93 60 93C55 93 51 90 51 86V74Z" fill="#C9906E"/>
+  <ellipse cx="60" cy="52" rx="18.5" ry="22.5" fill="#D49C7B"/>
+  <path d="M41 47C42 32 50 24 61 24C72 24 78 32 79 47C75 37 68 34 59 34C50 34 45 38 41 47Z" fill="#241916"/>
+  <rect x="45.5" y="47" width="11.5" height="7.5" rx="2" stroke="#3A2D2A" stroke-width="1.8" fill="#FFF8F6" fill-opacity="0.22"/>
+  <rect x="63" y="47" width="11.5" height="7.5" rx="2" stroke="#3A2D2A" stroke-width="1.8" fill="#FFF8F6" fill-opacity="0.22"/>
+  <line x1="57" y1="50" x2="63" y2="50" stroke="#3A2D2A" stroke-width="1.8"/>
+  <circle cx="51.5" cy="51" r="1.6" fill="#241916"/>
+  <circle cx="68.5" cy="51" r="1.6" fill="#241916"/>
+  <path d="M54 62.5C57 65.5 63 65.5 66 62.5" stroke="#7A422B" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

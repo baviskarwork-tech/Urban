@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register as Specialist or Supplier — Verve &amp; Ledger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#973311', 'light-on-primary': '#FFFFFF', 'light-secondary': '#396759', 'light-secondary-container': '#B9EAD8',
+            'light-surface': '#FFF8F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#FFF1ED',
+            'light-on-surface': '#241916', 'light-on-surface-variant': '#57423C', 'light-outline-variant': '#DEC0B8',
+          },
+          fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/verve-theme.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/dashboard/DashboardPage.html" class="flex items-center gap-2"><img src="/assets/verve-ledger-logo.svg" alt="Verve &amp; Ledger" class="w-8 h-8 rounded"><span class="font-title text-lg">Verve &amp; Ledger Partners</span></a>
+        <a href="/dashboard/DashboardPage.html" class="text-sm text-light-primary hover:underline">← Back to Website</a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-6 py-10">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 flex flex-col gap-6">
+        <div>
+          <span class="inline-block text-xs px-2.5 py-1 rounded bg-light-secondary-container text-light-secondary mb-2">Specialist &amp; Material Supplier Network</span>
+          <h1 class="font-headline text-3xl">Register as a Specialist or Material Supplier</h1>
+          <p class="text-sm text-light-on-surface-variant mt-1">Join our vetted network of Brand Designers, CAs/Tax Practitioners, Civil/MEP Engineers, and Industrial Material Mills across Pune, Nashik, Mumbai &amp; Pan-India.</p>
+        </div>
+
+        <form id="partner-form" class="flex flex-col gap-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1 text-sm font-medium">Partner Role
+              <select id="p-type" class="px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest">
+                <option value="specialist">Verified Specialist (Designer / CA / Engineer)</option>
+                <option value="supplier">B2B Material Supplier / Mill Vendor</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-sm font-medium">Practice Pillar
+              <select id="p-pillar" class="px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest">
+                <option value="digital-marketing">Digital Marketing &amp; Design</option>
+                <option value="tax-gst-accounting">Tax, GST &amp; Accounting</option>
+                <option value="material-trading">Material Trading &amp; Supply</option>
+                <option value="project-engineering">Project Engineering &amp; BOQ</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1 text-sm font-medium">Full Name / Firm Name<input id="p-name" type="text" required placeholder="Neha Joshi / Sahyadri Steels" class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
+            <label class="flex flex-col gap-1 text-sm font-medium">Work Email<input id="p-email" type="email" required placeholder="partner@company.in" class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1 text-sm font-medium">Phone<input id="p-phone" type="tel" placeholder="+91 98..." class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
+            <label class="flex flex-col gap-1 text-sm font-medium">City / Hub<input id="p-city" type="text" value="Pune" class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
+            <label class="flex flex-col gap-1 text-sm font-medium">GSTIN (Optional)<input id="p-gstin" type="text" placeholder="27AAAAA0000A1Z5" class="px-3 py-2.5 rounded border border-light-outline-variant uppercase"></label>
+          </div>
+          <label class="flex flex-col gap-1 text-sm font-medium">Experience, Catalog &amp; Portfolio Link<textarea id="p-exp" rows="3" placeholder="Years of experience, certifications, material HSN grades, or portfolio URL..." class="px-3 py-2.5 rounded border border-light-outline-variant"></textarea></label>
+          <div id="p-status" class="hidden text-sm p-3 rounded"></div>
+          <button type="submit" class="py-3 rounded bg-light-primary text-light-on-primary font-semibold">Submit Partner Application</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="/assets/verve-app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var App = window.VerveApp;
+      if (new URLSearchParams(window.location.search).get('type') === 'supplier') {
+        document.getElementById('p-type').value = 'supplier';
+        document.getElementById('p-pillar').value = 'material-trading';
+      }
+      var form = document.getElementById('partner-form');
+      var stat = document.getElementById('p-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        fetch('/api/partners', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            partnerType: document.getElementById('p-type').value,
+            pillar: document.getElementById('p-pillar').value,
+            name: document.getElementById('p-name').value.trim(),
+            email: document.getElementById('p-email').value.trim(),
+            phone: document.getElementById('p-phone').value.trim(),
+            city: document.getElementById('p-city').value.trim(),
+            gstin: document.getElementById('p-gstin').value.trim(),
+            experience: document.getElementById('p-exp').value.trim()
+          })
+        }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error); return d; }); })
+          .then(function (d) {
+            stat.className = 'text-sm p-3 rounded bg-light-secondary-container text-light-secondary';
+            stat.textContent = 'Application ' + d.partnerId + ' submitted! Our onboarding desk will contact you within 48 hours.';
+            form.reset();
+            App.toast('Partner application submitted!');
+          })
+          .catch(function (err) {
+            stat.className = 'text-sm p-3 rounded bg-red-100 text-red-800';
+            stat.textContent = err.message;
+          });
+      });
+    });
+  </script>
+</body></html>

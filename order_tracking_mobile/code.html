@@ -1,351 +1,90 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Tracking (Mobile) — Verve &amp; Ledger</title>
+  <title>Order Tracking Mobile — Verve &amp; Ledger</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent-amber': '#D97706',
-        'success': '#1E6B52',
-        'on-success': '#FFFFFF',
-        'light-primary': '#973311',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#B84A27',
-        'light-on-primary-container': '#FFECE7',
-        'light-secondary': '#396759',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#B9EAD8',
-        'light-on-secondary-container': '#3D6B5D',
-        'light-tertiary': '#005C7A',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#00769B',
-        'light-on-tertiary-container': '#E1F3FF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FFF8F6',
-        'light-on-background': '#241916',
-        'light-surface': '#FFF8F6',
-        'light-surface-dim': '#EBD5D0',
-        'light-surface-bright': '#FFF8F6',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#FFF1ED',
-        'light-surface-container': '#FFE9E4',
-        'light-surface-container-high': '#F9E4DE',
-        'light-surface-container-highest': '#F4DED8',
-        'light-on-surface': '#241916',
-        'light-surface-variant': '#FCDCD3',
-        'light-on-surface-variant': '#57423C',
-        'light-outline': '#8B716A',
-        'light-outline-variant': '#DEC0B8',
-        'light-inverse-surface': '#3A2D2A',
-        'light-inverse-on-surface': '#FFEDE8',
-        'light-inverse-primary': '#FFB59F',
-        'dark-primary': '#FFB59F',
-        'dark-on-primary': '#5E1600',
-        'dark-primary-container': '#B84A27',
-        'dark-on-primary-container': '#FFECE7',
-        'dark-secondary': '#A0D1BF',
-        'dark-on-secondary': '#02382C',
-        'dark-secondary-container': '#204F42',
-        'dark-on-secondary-container': '#8FBFAE',
-        'dark-tertiary': '#7DD1FA',
-        'dark-on-tertiary': '#003547',
-        'dark-tertiary-container': '#00769B',
-        'dark-on-tertiary-container': '#E1F3FF',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#1B110E',
-        'dark-on-background': '#F4DED8',
-        'dark-surface': '#1B110E',
-        'dark-surface-dim': '#1B110E',
-        'dark-surface-bright': '#443632',
-        'dark-surface-container-lowest': '#160C09',
-        'dark-surface-container-low': '#241916',
-        'dark-surface-container': '#281D1A',
-        'dark-surface-container-high': '#332724',
-        'dark-surface-container-highest': '#3F322E',
-        'dark-on-surface': '#F4DED8',
-        'dark-surface-variant': '#57423C',
-        'dark-on-surface-variant': '#DEC0B8',
-        'dark-outline': '#A68B83',
-        'dark-outline-variant': '#57423C',
-        'dark-inverse-surface': '#F4DED8',
-        'dark-inverse-on-surface': '#3A2D2A',
-        'dark-inverse-primary': '#A53C1A',
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#973311', 'light-on-primary': '#FFFFFF', 'light-secondary': '#396759', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#B9EAD8',
+            'light-surface': '#FFF8F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#FFF1ED',
+            'light-on-surface': '#241916', 'light-on-surface-variant': '#57423C', 'light-outline-variant': '#DEC0B8',
+          },
+          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px' },
+          fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'label': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
+          fontSize: { 'title-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }], 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '22px' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
+        },
       },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Outfit"', 'sans-serif'],
-        'headline': ['"Outfit"', 'sans-serif'],
-        'title': ['"Outfit"', 'sans-serif'],
-        'body': ['"Public Sans"', 'sans-serif'],
-        'label': ['"Public Sans"', 'sans-serif'],
-        'mono': ['"Roboto Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+    };
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="/assets/verve-theme.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
-
-    <!-- Mobile Top App Bar (Shared Destination Shell) -->
-    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
-        <a href="../dashboard-mobile/DashboardMobile.html#about" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary shrink-0">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
-          </span>
-          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface shrink-0">Verve &amp; Ledger</span>
-        </a>
-
-        <a href="../dashboard-mobile/DashboardMobile.html#contact" class="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-          <span data-design-text-token="label-sm">Get Quote</span>
-        </a>
+  <div class="max-w-md mx-auto min-h-screen flex flex-col pb-24">
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2"><img src="/assets/verve-ledger-logo.svg" alt="Verve &amp; Ledger" class="w-8 h-8 rounded"><span class="font-title text-title-md">Order Tracking</span></div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-theme-toggle class="p-1.5 rounded border border-light-outline-variant"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
+        <button type="button" id="print-invoice-btn" class="p-1.5 rounded border border-light-outline-variant"><span class="material-symbols-outlined text-title-md">print</span></button>
       </div>
     </header>
 
-    <main class="flex-1 w-full px-gutter-md pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+    <main class="flex-1 px-gutter-md py-4 flex flex-col gap-4">
+      <div class="no-print flex gap-2">
+        <input id="order-lookup-input" type="text" placeholder="Order # (VL-2026-0418)" class="flex-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-body-sm">
+        <button id="order-lookup-btn" type="button" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary text-label-sm">Find</button>
+      </div>
 
-      <!-- Order Confirmation Banner -->
-      <section aria-labelledby="order-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
-        <div class="flex items-start gap-gutter-sm">
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
-          </span>
-          <div class="flex flex-col gap-1">
-            <div class="flex flex-wrap items-center gap-gutter-xs">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#VL-2026-0418</span>
-              <span id="order-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2 py-0.5 rounded-sm">Brief Submitted</span>
-            </div>
-            <h1 id="order-heading" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">
-              Campaign Creative Pack
-            </h1>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-              Graphic Design • Assigned to Rohan Kulkarni
-            </p>
-          </div>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex items-center justify-between gap-gutter-sm">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">First Draft Target</span>
-          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">Dec 6, 2026</span>
-        </div>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+        <div class="flex items-center justify-between"><span id="order-number-badge" class="font-mono text-label-sm">Order #VL-2026-0418</span><span id="order-status-pill" class="text-label-sm bg-light-secondary-container text-light-secondary px-2 py-0.5 rounded-sm">Loading</span></div>
+        <h1 id="order-heading" class="font-headline text-title-lg">Order Summary</h1>
+        <p id="order-meta" class="text-body-sm text-light-on-surface-variant"></p>
       </section>
 
-      <!-- 4-Step Fulfillment Timeline -->
-      <section aria-labelledby="timeline-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
-        <h2 id="timeline-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Order Progress</h2>
-
-        <ol class="flex flex-col gap-gutter-md">
-          <li class="flex items-start gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
-            </span>
-            <div class="flex flex-col gap-0.5">
-              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">1. Request Logged</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Booking confirmed for aarav@northstarstudio.in</span>
-            </div>
-          </li>
-
-          <li class="flex items-start gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
-            </span>
-            <div class="flex flex-col gap-0.5">
-              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">2. Brand Assets &amp; Copy</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Attach your logo SVG/PNG and ad headline copy</span>
-            </div>
-          </li>
-
-          <li class="flex items-start gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
-            </span>
-            <div class="flex flex-col gap-0.5">
-              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface-variant">3. First Draft Review</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Preview 8 creatives and leave feedback</span>
-            </div>
-          </li>
-
-          <li class="flex items-start gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_zip</span>
-            </span>
-            <div class="flex flex-col gap-0.5">
-              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface-variant">4. Final Delivery</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Production exports + editable Figma files</span>
-            </div>
-          </li>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <h2 class="font-title text-title-md">Order Progress</h2>
+        <ol class="flex flex-col gap-2.5 text-body-sm">
+          <li data-stage-step="1" class="flex items-center gap-2.5"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary shrink-0"><span class="material-symbols-outlined text-title-md">check</span></span><span>1. Request Logged</span></li>
+          <li data-stage-step="2" class="flex items-center gap-2.5"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0"><span class="material-symbols-outlined text-title-md">upload_file</span></span><span>2. Assets &amp; Docs Check</span></li>
+          <li data-stage-step="3" class="flex items-center gap-2.5"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0"><span class="material-symbols-outlined text-title-md">brush</span></span><span>3. In Progress / Review</span></li>
+          <li data-stage-step="4" class="flex items-center gap-2.5"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0"><span class="material-symbols-outlined text-title-md">folder_zip</span></span><span>4. Final Delivery</span></li>
         </ol>
       </section>
 
-      <!-- Upload Brand Assets -->
-      <section aria-labelledby="assets-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-        <h2 id="assets-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Upload Brand Assets</h2>
-
-        <label class="border border-dashed border-light-outline rounded-md bg-light-surface-container-low p-gutter-md flex flex-col items-center gap-gutter-xs text-center cursor-pointer hover:bg-light-surface-container transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">cloud_upload</span>
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Select logo, guidelines, or copy doc</span>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PNG, SVG, PDF, or DOCX up to 25 MB</span>
-          <input id="asset-upload-input" type="file" multiple class="sr-only">
-        </label>
-
-        <ul id="uploaded-files-list" class="flex flex-col gap-gutter-xs">
-          <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">northstar-logo-pack.svg</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Ready</span>
-          </li>
-        </ul>
+      <section class="no-print bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+        <h2 class="font-title text-title-md">Upload Files</h2>
+        <label class="border border-dashed border-light-outline-variant rounded bg-light-surface-container-low p-3 text-center cursor-pointer text-body-sm">Tap to upload SVG, PDF, Form 16, or BOQ<input id="asset-upload-input" type="file" multiple class="sr-only"></label>
+        <ul id="uploaded-files-list" class="flex flex-col gap-1.5"></ul>
       </section>
 
-      <!-- Invoice & Payment Summary -->
-      <section aria-labelledby="invoice-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
-        <h2 id="invoice-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Invoice Summary</h2>
-
-        <dl class="flex flex-col gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Campaign Creative Pack</dt>
-            <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹6,500</dd>
-          </div>
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GST (18%)</dt>
-            <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,170</dd>
-          </div>
-          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
-            <dt data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Total Payable</dt>
-            <dd data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">₹7,670</dd>
-          </div>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <h2 class="font-title text-title-md">Invoice Summary</h2>
+        <div id="order-items-list" class="flex flex-col gap-1.5 bg-light-surface-container-low border border-light-outline-variant rounded p-2.5"></div>
+        <dl class="flex flex-col gap-1 text-body-sm">
+          <div class="flex justify-between"><dt>Subtotal</dt><dd id="inv-subtotal" class="font-mono">₹0</dd></div>
+          <div id="inv-discount-row" class="hidden justify-between text-light-secondary"><dt>Savings</dt><dd id="inv-discount" class="font-mono">-₹0</dd></div>
+          <div class="flex justify-between"><dt>GST (18%)</dt><dd id="inv-gst" class="font-mono">₹0</dd></div>
+          <div class="flex justify-between pt-1 border-t border-light-outline-variant font-title text-title-md text-light-primary"><dt>Total</dt><dd id="inv-total" class="font-mono">₹0</dd></div>
         </dl>
-
-        <span id="payment-status" role="status" aria-live="polite" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-secondary">
-          Payment confirmed • Receipt #INV-0418 issued.
-        </span>
-
-        <!-- COMPONENT: button-primary -->
-        <button id="pay-confirm-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-          <span data-design-text-token="label-lg">Pay ₹7,670 &amp; Start Work</span>
-        </button>
-
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
-          GST tax invoice generated automatically upon confirmation.
-        </p>
+        <span id="payment-status" class="hidden text-body-sm text-light-secondary"></span>
+        <button id="pay-confirm-btn" type="button" class="no-print w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg"><span>Pay &amp; Confirm</span></button>
       </section>
-
     </main>
 
-    <!-- Bottom Tab Bar (Shared Mobile Destination Shell) -->
-    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-2 grid grid-cols-4 gap-1">
-      <a href="../dashboard-mobile/DashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-primary">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
-      </a>
-      <a href="../explore-mobile/ExploreServicesMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-primary">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
-      </a>
-      <a href="OrderTrackingMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-primary">
-        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Orders</span>
-      </a>
-      <a href="../portfolio-mobile/UserPortfolioMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-primary">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Portfolio</span>
-      </a>
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="../dashboard-mobile/DashboardMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">home</span><span class="text-label-sm">Home</span></a>
+      <a href="../explore-mobile/ExploreServicesMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">grid_view</span><span class="text-label-sm">Explore</span></a>
+      <a href="#top" aria-current="page" class="flex flex-col items-center py-1 text-light-primary"><span class="material-symbols-outlined">receipt_long</span><span class="text-label-sm">Orders</span></a>
+      <a href="../portfolio-mobile/UserPortfolioMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">person</span><span class="text-label-sm">Portfolio</span></a>
     </nav>
-
   </div>
-
-  <script>
-    (function () {
-      var uploadInput = document.getElementById('asset-upload-input');
-      var filesList = document.getElementById('uploaded-files-list');
-      if (uploadInput && filesList) {
-        uploadInput.addEventListener('change', function () {
-          Array.prototype.slice.call(uploadInput.files || []).forEach(function (file) {
-            var li = document.createElement('li');
-            li.className = 'flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant';
-            li.innerHTML = '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface"></span><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Ready</span>';
-            li.querySelector('span').textContent = file.name;
-            filesList.appendChild(li);
-          });
-        });
-      }
-
-      var payBtn = document.getElementById('pay-confirm-btn');
-      var payStatus = document.getElementById('payment-status');
-      var orderPill = document.getElementById('order-status-pill');
-      if (payBtn && payStatus) {
-        payBtn.addEventListener('click', function () {
-          payStatus.classList.remove('hidden');
-          if (orderPill) orderPill.textContent = 'In Production';
-          payBtn.disabled = true;
-          payBtn.classList.add('opacity-70', 'cursor-not-allowed');
-          payBtn.querySelector('span').textContent = 'Paid • Receipt #INV-0418';
-        });
-      }
-    })();
-  </script>
-
-
+  <script src="/assets/verve-app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function () { window.VerveApp.initOrderTracking(); });</script>
 </body></html>

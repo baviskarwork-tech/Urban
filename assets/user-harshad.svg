@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Harshad Borse profile portrait">
+  <rect width="120" height="120" fill="#FAF0EC"/>
+  <circle cx="60" cy="60" r="56" fill="#F4E6E0"/>
+  <path d="M22 120C24 94 39 84 60 84C81 84 96 94 98 120H22Z" fill="#005C7A"/>
+  <path d="M47 84L60 99L73 84H47Z" fill="#FFF8F6"/>
+  <path d="M51 74H69V86C69 90 65 93 60 93C55 93 51 90 51 86V74Z" fill="#CA9271"/>
+  <ellipse cx="60" cy="52" rx="18.5" ry="22.5" fill="#D59E7D"/>
+  <path d="M41 48C42 30 51 24 61 24C72 24 79 32 79 48C74 37 67 34 57 35C48 36 44 40 41 48Z" fill="#1E1512"/>
+  <circle cx="52" cy="51" r="1.8" fill="#241916"/>
+  <circle cx="68" cy="51" r="1.8" fill="#241916"/>
+  <path d="M48 45.5C50.5 44 53 44 55 45.5" stroke="#1E1512" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M65 45.5C67 44 69.5 44 72 45.5" stroke="#1E1512" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M54 62.5C57 65.5 63 65.5 66 62.5" stroke="#7A422B" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

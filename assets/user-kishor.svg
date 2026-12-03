@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Kishor Gaikwad profile portrait">
+  <rect width="120" height="120" fill="#FAF0EC"/>
+  <circle cx="60" cy="60" r="56" fill="#F4E6E0"/>
+  <path d="M22 120C24 94 39 84 60 84C81 84 96 94 98 120H22Z" fill="#396759"/>
+  <path d="M48 84L60 99L72 84H48Z" fill="#FFF8F6"/>
+  <path d="M51 74H69V86C69 90 65 93 60 93C55 93 51 90 51 86V74Z" fill="#C48B6A"/>
+  <ellipse cx="60" cy="52" rx="19" ry="22.5" fill="#CF9675"/>
+  <path d="M41 47C42 30 50 25 60 25C71 25 78 32 79 47C75 37 68 35 60 35C52 35 45 38 41 47Z" fill="#241916"/>
+  <path d="M51 59C54 57 66 57 69 59" stroke="#241916" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="52" cy="50.5" r="1.8" fill="#241916"/>
+  <circle cx="68" cy="50.5" r="1.8" fill="#241916"/>
+  <path d="M55 64C58 66.5 62 66.5 65 64" stroke="#7A422B" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

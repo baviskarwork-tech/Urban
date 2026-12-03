@@ -1,439 +1,214 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>User Portfolio Page — Verve &amp; Ledger</title>
+  <title>Portfolio &amp; Specialists Directory — Verve &amp; Ledger</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent-amber': '#D97706',
-        'success': '#1E6B52',
-        'on-success': '#FFFFFF',
-        'light-primary': '#973311',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#B84A27',
-        'light-on-primary-container': '#FFECE7',
-        'light-secondary': '#396759',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#B9EAD8',
-        'light-on-secondary-container': '#3D6B5D',
-        'light-tertiary': '#005C7A',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#00769B',
-        'light-on-tertiary-container': '#E1F3FF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FFF8F6',
-        'light-on-background': '#241916',
-        'light-surface': '#FFF8F6',
-        'light-surface-dim': '#EBD5D0',
-        'light-surface-bright': '#FFF8F6',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#FFF1ED',
-        'light-surface-container': '#FFE9E4',
-        'light-surface-container-high': '#F9E4DE',
-        'light-surface-container-highest': '#F4DED8',
-        'light-on-surface': '#241916',
-        'light-surface-variant': '#FCDCD3',
-        'light-on-surface-variant': '#57423C',
-        'light-outline': '#8B716A',
-        'light-outline-variant': '#DEC0B8',
-        'light-inverse-surface': '#3A2D2A',
-        'light-inverse-on-surface': '#FFEDE8',
-        'light-inverse-primary': '#FFB59F',
-        'dark-primary': '#FFB59F',
-        'dark-on-primary': '#5E1600',
-        'dark-primary-container': '#B84A27',
-        'dark-on-primary-container': '#FFECE7',
-        'dark-secondary': '#A0D1BF',
-        'dark-on-secondary': '#02382C',
-        'dark-secondary-container': '#204F42',
-        'dark-on-secondary-container': '#8FBFAE',
-        'dark-tertiary': '#7DD1FA',
-        'dark-on-tertiary': '#003547',
-        'dark-tertiary-container': '#00769B',
-        'dark-on-tertiary-container': '#E1F3FF',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#1B110E',
-        'dark-on-background': '#F4DED8',
-        'dark-surface': '#1B110E',
-        'dark-surface-dim': '#1B110E',
-        'dark-surface-bright': '#443632',
-        'dark-surface-container-lowest': '#160C09',
-        'dark-surface-container-low': '#241916',
-        'dark-surface-container': '#281D1A',
-        'dark-surface-container-high': '#332724',
-        'dark-surface-container-highest': '#3F322E',
-        'dark-on-surface': '#F4DED8',
-        'dark-surface-variant': '#57423C',
-        'dark-on-surface-variant': '#DEC0B8',
-        'dark-outline': '#A68B83',
-        'dark-outline-variant': '#57423C',
-        'dark-inverse-surface': '#F4DED8',
-        'dark-inverse-on-surface': '#3A2D2A',
-        'dark-inverse-primary': '#A53C1A',
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent-amber': '#D97706', 'light-primary': '#973311', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#B84A27',
+            'light-secondary': '#396759', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#B9EAD8',
+            'light-tertiary': '#005C7A', 'light-on-tertiary-container': '#E1F3FF',
+            'light-surface': '#FFF8F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#FFF1ED',
+            'light-on-surface': '#241916', 'light-on-surface-variant': '#57423C', 'light-outline-variant': '#DEC0B8',
+          },
+          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+          fontFamily: { 'display': ['"Outfit"', 'sans-serif'], 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'label': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
+          fontSize: { 'display-lg': ['44px', { lineHeight: '50px', fontWeight: '600' }], 'display-lg-mobile': ['32px', { lineHeight: '38px', fontWeight: '600' }], 'headline-lg': ['34px', { lineHeight: '40px', fontWeight: '600' }], 'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '600' }], 'title-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }], 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-lg': ['16px', { lineHeight: '26px' }], 'body-md': ['14px', { lineHeight: '22px' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
+        },
       },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Outfit"', 'sans-serif'],
-        'headline': ['"Outfit"', 'sans-serif'],
-        'title': ['"Outfit"', 'sans-serif'],
-        'body': ['"Public Sans"', 'sans-serif'],
-        'label': ['"Public Sans"', 'sans-serif'],
-        'mono': ['"Roboto Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+    };
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="/assets/verve-theme.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div id="top" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
-    <!-- Top Navigation Shell (Verbatim Shell Parity with DashboardPage) -->
+  <div id="top" class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="../dashboard/DashboardPage.html#about" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
-          </span>
-          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface shrink-0">Verve &amp; Ledger</span>
+        <a href="../dashboard/DashboardPage.html#about" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="/assets/verve-ledger-logo.svg" alt="Verve &amp; Ledger" class="w-9 h-9 rounded shrink-0">
+          <span class="font-title text-title-lg text-light-on-surface shrink-0">Verve &amp; Ledger</span>
         </a>
-
-        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="../dashboard/DashboardPage.html#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">About</a>
-          <a href="../dashboard/DashboardPage.html#services" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Services</a>
-          <a href="#top" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">Portfolio</a>
-          <a href="../dashboard/DashboardPage.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Contact</a>
+        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../dashboard/DashboardPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">About</a>
+          <a href="../explore/ExploreServicesPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Services</a>
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-light-primary">Portfolio</a>
+          <a href="../orders/OrderTrackingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Orders</a>
+          <a href="../dashboard/DashboardPage.html#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Contact</a>
         </nav>
-
-        <!-- COMPONENT: button-primary -->
-        <a href="../dashboard/DashboardPage.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-          <span data-design-text-token="label-lg">Get Quote</span>
-        </a>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low" aria-label="Toggle dark mode"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
+          <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span class="hidden sm:inline">Bundle</span>
+            <span data-bundle-count class="hidden px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary text-[11px] font-mono">0</span>
+          </button>
+          <button type="button" data-auth-open class="inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface"><span data-auth-label>Sign In</span></button>
+        </div>
       </div>
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-section flex flex-col gap-section">
-
-      <!-- SECTION 1: USER PROFILE & CREDENTIALS HERO -->
-      <section aria-labelledby="profile-heading">
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-8 flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwe2tooADFQqr29PEVJVgAFb0aTyDjY1_jR60C2fGYsJn79T4VgH4MzHUpff-h6Nu2Lx6YQyGA39uhzXBymcMNMpJSN4NEHAnmN6P_lLkzsdNhgiz5BZgTds-rPYdjUTC8yqqR8Irbv6jVpTiR2gcBzxAzMVNZZYRqDZx5wSOA3goDUOzdee2H_Y5lcM9YqTqw0B5ijj4jysmAwf-RHxbjZ450Fw0V98ejMCB7WsMZkdKPR1nmpN6W" alt="Rohan Kulkarni, Principal Brand &amp; Tax Advisor" class="w-28 h-28 rounded-full object-cover border border-light-outline-variant shrink-0">
-            <div class="flex flex-col gap-gutter-sm">
-              <div class="flex flex-wrap items-center gap-gutter-sm">
-                <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-1 rounded-sm">
-                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
-                  <span>Accepting Q4 Retainers</span>
-                </span>
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">GSTIN 27AABCV4821K1Z9</span>
-              </div>
-
-              <h1 id="profile-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
-                Rohan Kulkarni
-              </h1>
-              <p data-design-text-token="title-md" class="font-body text-title-md text-light-primary">
-                Principal Brand &amp; Tax Advisor • Pune &amp; Bengaluru
-              </p>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-                Eight years advising D2C founders, creative studios, and independent consultants across visual identity systems and audit-ready ITR, GST, and statutory compliance filings.
-              </p>
+      <!-- Principal Practice Banner -->
+      <section aria-labelledby="profile-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-8 flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg">
+          <img src="/assets/advisor-rohan.jpg" alt="Rohan Kulkarni, Principal Practice Advisor" class="w-24 h-24 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-1 rounded-sm"><span class="material-symbols-outlined text-body-sm">verified</span> 4-Pillar Specialist Team</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">GSTIN 27AABCV4821K1Z9</span>
             </div>
+            <h1 id="profile-heading" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Rohan Kulkarni &amp; Specialists</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Book directly with any of our 8 verified specialists across Digital Marketing, Tax &amp; GST, Material Trading &amp; Supply, and Project Engineering—or use "Any Available Specialist" for fastest SLA.</p>
           </div>
-
-          <div class="lg:col-span-4 flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Direct Email</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">rohan@verveandledger.in</span>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Phone</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+91 98204 51290</span>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Completed Projects</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">310+ Deliveries</span>
-            </div>
-            <div class="pt-gutter-sm">
-              <!-- COMPONENT: button-primary -->
-              <a href="../dashboard/DashboardPage.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-                <span data-design-text-token="label-lg">Book Intro Call</span>
-              </a>
-            </div>
-          </div>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg">
+          <div class="flex justify-between text-body-sm"><span class="text-light-on-surface-variant">Direct Concierge</span><span>rohan@verveandledger.in</span></div>
+          <div class="flex justify-between text-body-sm"><span class="text-light-on-surface-variant">Helpline</span><span class="font-mono">+91 98204 51290</span></div>
+          <div class="flex justify-between text-body-sm"><span class="text-light-on-surface-variant">Deliveries</span><span class="font-mono">310+ Completed</span></div>
+          <a href="../dashboard/DashboardPage.html#contact" class="mt-1 w-full text-center py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Book Concierge Call</a>
         </div>
       </section>
 
-      <!-- SECTION 2: DUAL-PRACTICE COMPETENCIES -->
-      <section aria-labelledby="skills-heading" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-variant text-light-primary shrink-0">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">palette</span>
-            </span>
-            <div>
-              <h2 id="skills-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Digital Marketing &amp; Graphic Design</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Creative direction &amp; brand systems</p>
-            </div>
-          </div>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">Brand Identity &amp; Logos</span>
-            </li>
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">Print &amp; Packaging Design</span>
-            </li>
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">Investor Pitch Decks</span>
-            </li>
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">Paid Social Ad Creatives</span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-secondary-container text-light-secondary shrink-0">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
-            </span>
-            <div>
-              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Accounting &amp; Statutory Returns</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tax computation &amp; compliance</p>
-            </div>
-          </div>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">ITR-1 to ITR-4 Filings</span>
-            </li>
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">GSTR-1 &amp; 3B Reconciliation</span>
-            </li>
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">Quarterly TDS Returns</span>
-            </li>
-            <li class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface">
-              <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
-              <span data-design-text-token="body-sm">Bookkeeping &amp; P&amp;L Prep</span>
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <!-- SECTION 3: PORTFOLIO CASE STUDIES -->
-      <section aria-labelledby="work-heading" class="flex flex-col gap-gutter-lg">
+      <!-- 8 Specialists Directory with Book With [Name] -->
+      <section id="portfolio-users" aria-labelledby="users-heading" class="flex flex-col gap-gutter-lg">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <h2 id="work-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-              Selected Work &amp; Filings
-            </h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              Filter verified client deliverables across Graphic Design and Accounting engagements.
-            </p>
+          <div>
+            <h2 id="users-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Specialist Portfolio &amp; Direct Booking</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Option-1 dedicated leads across all 4 Verve &amp; Ledger pillars with verified client feedback.</p>
           </div>
-
-          <div role="group" aria-label="Filter portfolio items" class="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" data-filter="all" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">All Work</button>
-            <button type="button" data-filter="design" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">Graphic Design</button>
-            <button type="button" data-filter="accounting" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">ITR / GST / Return</button>
+          <div role="group" aria-label="Filter specialists" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" data-user-filter="all" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All (8)</button>
+            <button type="button" data-user-filter="marketing-design" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Marketing &amp; Design</button>
+            <button type="button" data-user-filter="tax-gst" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Tax &amp; GST</button>
+            <button type="button" data-user-filter="trading" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Trading</button>
+            <button type="button" data-user-filter="engineering" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Engineering</button>
           </div>
         </div>
+        <div id="portfolio-users-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+      </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <!-- Case 1 -->
-          <article data-portfolio-item data-category="design" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
-            <div>
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy8TIw9V9GBjBXgm0niRMg5gC_4QZJMHsuLyYShsGe6H8NUUeq9mKoQeAgfU29n0H5j2Yge0AfJySitAwwjc7SfvBx6jqDvFPlfgM5Mht0jfh_tjfCzaVwxevqLAe5pEflD_L9mWkvjLTOxPcnY64zYEgYOXiEOIDEBEtkaicVDyiV6m2rLQrQUUg1Ye0rlT-QcaRAmb4XohqK0UAFleYOfN_L5pISnJV838WfxHsWrbM4045un7-oRoHEJ4mRE639Iw" alt="Kora Botanicals stationery and packaging identity" class="w-full h-48 object-cover border-b border-light-outline-variant">
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                <span data-design-text-token="label-sm" class="self-start font-label text-label-sm text-light-primary bg-light-surface-container-low border border-light-outline-variant px-2 py-0.5 rounded-sm">Graphic Design</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kora Botanicals</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                  Complete brand identity, packaging dielines, and launch ad creative kit delivered in 6 business days.
-                </p>
-              </div>
-            </div>
-            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+38% ad CTR</span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">D2C Skincare</span>
-            </footer>
+      <!-- 4-Practice Competencies -->
+      <section aria-labelledby="skills-heading" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+          <h2 id="skills-heading" class="font-title text-title-lg text-light-primary">1. Digital Marketing Studio</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Led by Kishor Gaikwad &amp; Harshad Borse — Brand identity, D2C packaging, investor pitch decks, Meta/Google ads &amp; SEO.</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-secondary">2. Tax, GST &amp; Accounting</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Led by Sagar Baviskar &amp; Pavan Tungar — GSTR-1/3B/2B ITC match, GST notice resolution, ITR 1–4, TDS &amp; monthly bookkeeping.</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-tertiary">3. Material Trading &amp; Supply</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Led by Akshay Pote &amp; Akash Gawari — TMT steel, hardware, corrugated packaging, timber, mill certs &amp; GST dispatch.</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-primary">4. Project Engineering</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Led by Vikram Dhongade &amp; Amit Chalke — Turnkey industrial fit-outs, MEP coordination, BOQ costing &amp; structural QA.</p>
+        </article>
+      </section>
+
+      <!-- Case Studies -->
+      <section aria-labelledby="cases-heading" class="flex flex-col gap-gutter-lg">
+        <h2 id="cases-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Featured Case Studies</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div><img src="/assets/portfolio-kora.jpg" alt="Kora Botanicals packaging" class="w-full h-44 object-cover border-b border-light-outline-variant"><div class="p-4"><span class="text-label-sm text-light-primary">Design + Trading</span><h3 class="font-title text-title-lg mt-1">Kora Botanicals</h3><p class="text-body-sm text-light-on-surface-variant mt-1">Brand packaging redesign paired with corrugated print box procurement.</p></div></div>
+            <footer class="px-4 py-3 border-t border-light-outline-variant flex justify-between text-label-sm"><span class="font-mono">+38% ad CTR</span><span>D2C Skincare</span></footer>
           </article>
-
-          <!-- Case 2 -->
-          <article data-portfolio-item data-category="design" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
-            <div>
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3pe2iFQkFnJx15oCz9PfNNovQ9l_NJY3Az6SzDD1Jsz5NB2HT_0lYQHucvzBvtyacDoEu24ZISGg9OYHQYSQWK7Woy-KZUW3sNKFB46aHM8vGlPn7sqcb-zg7Yr1mfUshqXaopOwGqleux0uubcpH5T82-g2TPDbZnMjlalDHeS6Qx0VU3ekFi09IdZD9DFo6iKOkA4tNVf4C1y1i0kpB7sLmckzXoQv4Y8IELg5mhc5XvcizXXGiePt8oOR5cQ" alt="Seed round investor pitch deck and financial charts" class="w-full h-48 object-cover border-b border-light-outline-variant">
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                <span data-design-text-token="label-sm" class="self-start font-label text-label-sm text-light-primary bg-light-surface-container-low border border-light-outline-variant px-2 py-0.5 rounded-sm">Graphic Design</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">FinBridge Seed Deck</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                  Designed a 22-slide investor deck with custom data visuals and product narrative for a Series Seed raise.
-                </p>
-              </div>
-            </div>
-            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">5-day turnaround</span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fintech SaaS</span>
-            </footer>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div><img src="/assets/portfolio-finbridge.jpg" alt="FinBridge Seed Deck" class="w-full h-44 object-cover border-b border-light-outline-variant"><div class="p-4"><span class="text-label-sm text-light-primary">Marketing &amp; Design</span><h3 class="font-title text-title-lg mt-1">FinBridge Seed Deck</h3><p class="text-body-sm text-light-on-surface-variant mt-1">22-slide investor narrative + paid growth funnel driving 2x qualified demos.</p></div></div>
+            <footer class="px-4 py-3 border-t border-light-outline-variant flex justify-between text-label-sm"><span class="font-mono">3.8x ROAS</span><span>Fintech SaaS</span></footer>
           </article>
-
-          <!-- Case 3 -->
-          <article data-portfolio-item data-category="accounting" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
-            <div>
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIPISwDpqzqYY3u7JueJ_wvRMtzpJFlKbvQMWMvQRSXXkODqDpqhZvtEpGjGLBU5E3PLnuJggQ9kY3klOW8AvrSdZEKLlR6recYiaPDkB76ffBHEYwJpEAp5qlNGJpGSMg2DCJ0k1oaQ62oZbi_h5gbjYwJugdqZBBM4GF_V9dmFsVMQoSdyV9-oog5pJC97Akqy53U6sjH0d75FdJk5ocO_rAFu30lp96rRr4jU7_cqFRQ8njD-r5KwGzj5XyQQ" alt="Annual tax compliance and GST reconciliation folders" class="w-full h-48 object-cover border-b border-light-outline-variant">
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                <span data-design-text-token="label-sm" class="self-start font-label text-label-sm text-light-secondary bg-light-secondary-container px-2 py-0.5 rounded-sm">ITR / GST / Return</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Northstar Logistics</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                  Reconciled 12 months of GSTR-2B input credits, filed quarterly TDS returns, and completed ITR-3 filing.
-                </p>
-              </div>
-            </div>
-            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">100% ITC matched</span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">MSME Fleet</span>
-            </footer>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div><img src="/assets/portfolio-northstar.jpg" alt="Northstar Logistics" class="w-full h-44 object-cover border-b border-light-outline-variant"><div class="p-4"><span class="text-label-sm text-light-secondary">Tax, GST &amp; Accounting</span><h3 class="font-title text-title-lg mt-1">Northstar Logistics</h3><p class="text-body-sm text-light-on-surface-variant mt-1">12 months of GSTR-2B ITC credit match, TDS returns &amp; ITR-3 filing.</p></div></div>
+            <footer class="px-4 py-3 border-t border-light-outline-variant flex justify-between text-label-sm"><span class="font-mono text-light-secondary">100% ITC matched</span><span>MSME Fleet</span></footer>
           </article>
         </div>
       </section>
-
-      <!-- SECTION 4: CLIENT TESTIMONIALS -->
-      <section aria-labelledby="testimonials-heading" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-        <h2 id="testimonials-heading" class="sr-only">Client Testimonials</h2>
-        <blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
-            “Having our brand packaging and monthly GST filings handled by one advisor saved us hours of coordination every month.”
-          </p>
-          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Meera Deshmukh</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Founder, Kora Botanicals</span>
-          </footer>
-        </blockquote>
-
-        <blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
-            “Rohan cleaned up two years of unfiled GST reconciliations in 48 hours and kept our annual ITR filing completely stress-free.”
-          </p>
-          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Vikram Nair</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Director, Northstar Logistics</span>
-          </footer>
-        </blockquote>
-      </section>
-
     </main>
 
-    <!-- Footer (Verbatim Shell Parity with DashboardPage) -->
     <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-          © 2026 Verve &amp; Ledger Advisory. Digital Marketing &amp; Statutory Accounting.
-        </span>
-        <div class="flex items-center gap-gutter-lg">
-          <a href="../dashboard/DashboardPage.html#about" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">About</a>
-          <a href="../dashboard/DashboardPage.html#services" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Services</a>
-          <a href="#top" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Portfolio</a>
-          <a href="../dashboard/DashboardPage.html#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Contact</a>
+        <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 Verve &amp; Ledger Advisory • All 4 Practices.</span>
+        <div class="flex items-center gap-gutter-lg text-body-sm">
+          <a href="../dashboard/DashboardPage.html#about" class="hover:text-light-primary">Dashboard</a>
+          <a href="../explore/ExploreServicesPage.html" class="hover:text-light-primary">Explore</a>
+          <a href="../orders/OrderTrackingPage.html" class="hover:text-light-primary">Orders</a>
+          <a href="/join-us" class="hover:text-light-primary">Join as Specialist</a>
         </div>
       </div>
     </footer>
-
   </div>
 
+  <script src="/assets/verve-app.js"></script>
   <script>
-    (function () {
-      var filterButtons = document.querySelectorAll('[data-filter]');
-      var items = document.querySelectorAll('[data-portfolio-item]');
+    document.addEventListener('DOMContentLoaded', function () {
+      var grid = document.getElementById('portfolio-users-grid');
+      var filterBtns = document.querySelectorAll('[data-user-filter]');
+      var activeFilter = 'all';
+      var specialists = [];
 
-      filterButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
+      function renderUsers() {
+        var visible = specialists.filter(function (s) { return activeFilter === 'all' || s.filterGroup === activeFilter; });
+        grid.innerHTML = visible.map(function (u) {
+          var badgeTone = u.pillar === 'tax-gst-accounting'
+            ? 'text-light-secondary bg-light-secondary-container'
+            : (u.pillar === 'material-trading'
+              ? 'text-light-tertiary bg-light-on-tertiary-container border border-light-outline-variant'
+              : 'text-light-primary bg-light-surface-container-low border border-light-outline-variant');
+          return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">' +
+            '<div class="flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="flex items-center gap-3">' +
+                  '<img src="' + u.avatar + '" alt="' + window.VerveApp.escapeHtml(u.name) + '" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">' +
+                  '<div>' +
+                    '<h3 class="font-title text-title-lg text-light-on-surface">' + window.VerveApp.escapeHtml(u.name) + '</h3>' +
+                    '<span class="font-label text-label-sm text-light-primary block">' + window.VerveApp.escapeHtml(u.position) + '</span>' +
+                    '<span class="font-label text-label-sm text-light-on-surface-variant">' + window.VerveApp.escapeHtml(u.meta) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="font-label text-label-sm px-2.5 py-1 rounded-sm shrink-0 ' + badgeTone + '">' + window.VerveApp.escapeHtml(u.badge) + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant">' + window.VerveApp.escapeHtml(u.spec) + '</p>' +
+              '<blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-1">' +
+                '<div class="flex justify-between text-label-sm"><span class="text-light-secondary">Verified Feedback</span><span class="font-mono text-accent-amber">★ ' + u.rating + ' / 5.0</span></div>' +
+                '<p class="font-body text-body-sm text-light-on-surface">' + window.VerveApp.escapeHtml(u.quote) + '</p>' +
+                '<footer class="font-label text-label-sm text-light-on-surface-variant">— ' + window.VerveApp.escapeHtml(u.reviewer) + '</footer>' +
+              '</blockquote>' +
+            '</div>' +
+            '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">' +
+              '<span class="font-mono text-label-sm text-light-on-surface-variant">Code: <strong>' + window.VerveApp.escapeHtml(u.couponHint) + '</strong> (5% off)</span>' +
+              '<a href="' + u.detailUrl + '&coupon=' + encodeURIComponent(u.couponHint) + '" class="inline-flex items-center gap-1 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Book with ' + window.VerveApp.escapeHtml(u.firstName) + ' →</a>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
 
-          filterButtons.forEach(function (b) {
-            var isActive = b === btn;
-            b.classList.toggle('bg-light-primary', isActive);
-            b.classList.toggle('text-light-on-primary', isActive);
-            b.classList.toggle('bg-light-surface-container-lowest', !isActive);
-            b.classList.toggle('border', !isActive);
-            b.classList.toggle('border-light-outline-variant', !isActive);
-            b.classList.toggle('text-light-on-surface', !isActive);
+      window.VerveApp.getCatalog().then(function (cat) {
+        specialists = cat.specialists || [];
+        renderUsers();
+      });
+
+      filterBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeFilter = b.getAttribute('data-user-filter');
+          filterBtns.forEach(function (x) {
+            var on = x === b;
+            x.className = on
+              ? 'px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm';
           });
-
-          items.forEach(function (item) {
-            var cat = item.getAttribute('data-category');
-            var show = filter === 'all' || cat === filter;
-            item.classList.toggle('hidden', !show);
-          });
+          renderUsers();
         });
       });
-    })();
+    });
   </script>
-
-
 </body></html>

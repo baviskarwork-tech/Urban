@@ -1,0 +1,172 @@
+/* Verve & Ledger Shared Motion, Dark Theme, and Component Styles */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.subservices-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.subservices-accordion.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.subservices-inner {
+  overflow: hidden;
+}
+
+.subservices-accordion.is-open [data-service-tile] {
+  animation: subTileEnter 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.subservices-accordion.is-open [data-service-tile]:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.subservices-accordion.is-open [data-service-tile]:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+@keyframes subTileEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.portfolio-marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+
+.portfolio-marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: portfolioAutoScroll 44s linear infinite;
+}
+
+.portfolio-marquee-viewport:hover .portfolio-marquee-track,
+.portfolio-marquee-viewport:focus-within .portfolio-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes portfolioAutoScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.portfolio-grid-reveal {
+  animation: subTileEnter 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Dark theme mappings aligned to verve_ledger_design_system.md dark tokens */
+html.dark body,
+html.dark .bg-light-surface {
+  background-color: #1B110E !important;
+  color: #F4DED8 !important;
+}
+
+html.dark .bg-light-surface-container-lowest {
+  background-color: #160C09 !important;
+}
+
+html.dark .bg-light-surface-container-low {
+  background-color: #241916 !important;
+}
+
+html.dark .bg-light-surface-container {
+  background-color: #281D1A !important;
+}
+
+html.dark .bg-light-surface-variant {
+  background-color: #3F322E !important;
+}
+
+html.dark .border-light-outline-variant {
+  border-color: #57423C !important;
+}
+
+html.dark .text-light-on-surface,
+html.dark .text-light-on-background {
+  color: #F4DED8 !important;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #DEC0B8 !important;
+}
+
+html.dark .text-light-primary {
+  color: #FFB59F !important;
+}
+
+html.dark .text-light-secondary {
+  color: #A0D1BF !important;
+}
+
+html.dark .text-light-tertiary {
+  color: #7DD1FA !important;
+}
+
+html.dark .bg-light-secondary-container {
+  background-color: #204F42 !important;
+  color: #A0D1BF !important;
+}
+
+html.dark .text-light-on-secondary-container {
+  color: #A0D1BF !important;
+}
+
+html.dark .bg-light-on-tertiary-container {
+  background-color: #003547 !important;
+  color: #7DD1FA !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #241916 !important;
+  color: #F4DED8 !important;
+  border-color: #57423C !important;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

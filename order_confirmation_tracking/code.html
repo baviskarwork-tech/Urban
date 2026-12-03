@@ -1,372 +1,151 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Confirmation &amp; Tracking — Verve &amp; Ledger</title>
+  <title>Order Confirmation &amp; Live Tracking — Verve &amp; Ledger</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent-amber': '#D97706',
-        'success': '#1E6B52',
-        'on-success': '#FFFFFF',
-        'light-primary': '#973311',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#B84A27',
-        'light-on-primary-container': '#FFECE7',
-        'light-secondary': '#396759',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#B9EAD8',
-        'light-on-secondary-container': '#3D6B5D',
-        'light-tertiary': '#005C7A',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#00769B',
-        'light-on-tertiary-container': '#E1F3FF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FFF8F6',
-        'light-on-background': '#241916',
-        'light-surface': '#FFF8F6',
-        'light-surface-dim': '#EBD5D0',
-        'light-surface-bright': '#FFF8F6',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#FFF1ED',
-        'light-surface-container': '#FFE9E4',
-        'light-surface-container-high': '#F9E4DE',
-        'light-surface-container-highest': '#F4DED8',
-        'light-on-surface': '#241916',
-        'light-surface-variant': '#FCDCD3',
-        'light-on-surface-variant': '#57423C',
-        'light-outline': '#8B716A',
-        'light-outline-variant': '#DEC0B8',
-        'light-inverse-surface': '#3A2D2A',
-        'light-inverse-on-surface': '#FFEDE8',
-        'light-inverse-primary': '#FFB59F',
-        'dark-primary': '#FFB59F',
-        'dark-on-primary': '#5E1600',
-        'dark-primary-container': '#B84A27',
-        'dark-on-primary-container': '#FFECE7',
-        'dark-secondary': '#A0D1BF',
-        'dark-on-secondary': '#02382C',
-        'dark-secondary-container': '#204F42',
-        'dark-on-secondary-container': '#8FBFAE',
-        'dark-tertiary': '#7DD1FA',
-        'dark-on-tertiary': '#003547',
-        'dark-tertiary-container': '#00769B',
-        'dark-on-tertiary-container': '#E1F3FF',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#1B110E',
-        'dark-on-background': '#F4DED8',
-        'dark-surface': '#1B110E',
-        'dark-surface-dim': '#1B110E',
-        'dark-surface-bright': '#443632',
-        'dark-surface-container-lowest': '#160C09',
-        'dark-surface-container-low': '#241916',
-        'dark-surface-container': '#281D1A',
-        'dark-surface-container-high': '#332724',
-        'dark-surface-container-highest': '#3F322E',
-        'dark-on-surface': '#F4DED8',
-        'dark-surface-variant': '#57423C',
-        'dark-on-surface-variant': '#DEC0B8',
-        'dark-outline': '#A68B83',
-        'dark-outline-variant': '#57423C',
-        'dark-inverse-surface': '#F4DED8',
-        'dark-inverse-on-surface': '#3A2D2A',
-        'dark-inverse-primary': '#A53C1A',
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#973311', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#B84A27',
+            'light-secondary': '#396759', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#B9EAD8',
+            'light-surface': '#FFF8F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#FFF1ED', 'light-surface-container': '#FFE9E4',
+            'light-on-surface': '#241916', 'light-on-surface-variant': '#57423C', 'light-outline-variant': '#DEC0B8',
+          },
+          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+          fontFamily: { 'display': ['"Outfit"', 'sans-serif'], 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'label': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
+          fontSize: { 'headline-lg': ['34px', { lineHeight: '40px', fontWeight: '600' }], 'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '600' }], 'headline-md': ['24px', { lineHeight: '30px', fontWeight: '600' }], 'title-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }], 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '22px' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
+        },
       },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Outfit"', 'sans-serif'],
-        'headline': ['"Outfit"', 'sans-serif'],
-        'title': ['"Outfit"', 'sans-serif'],
-        'body': ['"Public Sans"', 'sans-serif'],
-        'label': ['"Public Sans"', 'sans-serif'],
-        'mono': ['"Roboto Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+    };
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="/assets/verve-theme.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
-    <!-- Top Navigation Shell (Verbatim Shell Parity) -->
+  <div class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="../dashboard/DashboardPage.html#about" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
-          </span>
-          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface shrink-0">Verve &amp; Ledger</span>
+        <a href="../dashboard/DashboardPage.html#about" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="/assets/verve-ledger-logo.svg" alt="Verve &amp; Ledger" class="w-9 h-9 rounded shrink-0">
+          <span class="font-title text-title-lg text-light-on-surface shrink-0">Verve &amp; Ledger</span>
         </a>
-
-        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="../dashboard/DashboardPage.html#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">About</a>
-          <a href="../explore/ExploreServicesPage.html" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">Services</a>
-          <a href="../portfolio/UserPortfolioPage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Portfolio</a>
-          <a href="../dashboard/DashboardPage.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Contact</a>
+        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../dashboard/DashboardPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">About</a>
+          <a href="../explore/ExploreServicesPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Services</a>
+          <a href="../portfolio/UserPortfolioPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Portfolio</a>
+          <a href="../orders/OrderTrackingPage.html" aria-current="page" class="font-label text-label-lg text-light-primary">Orders</a>
+          <a href="/portal" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Client Portal</a>
         </nav>
-
-        <!-- COMPONENT: button-primary -->
-        <a href="../dashboard/DashboardPage.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-          <span data-design-text-token="label-lg">Get Quote</span>
-        </a>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant text-light-on-surface"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
+          <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span class="hidden sm:inline">Bundle</span>
+            <span data-bundle-count class="hidden px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary text-[11px] font-mono">0</span>
+          </button>
+          <button type="button" data-auth-open class="px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm"><span data-auth-label>Sign In</span></button>
+        </div>
       </div>
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
-
-      <!-- Contextual Back Link -->
-      <div>
-        <a href="../service-detail/GraphicDesignDetail.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-          <span data-design-text-token="label-lg">Back to Graphic Design</span>
+      <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <a href="../dashboard/DashboardPage.html#services" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          <span>Back to Dashboard</span>
         </a>
+        <div class="flex gap-2 w-full sm:w-auto">
+          <input id="order-lookup-input" type="text" placeholder="Lookup Order # (e.g. VL-2026-0418 or req_...)" class="flex-1 sm:w-72 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm font-mono">
+          <button id="order-lookup-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Lookup Order</button>
+        </div>
       </div>
 
-      <!-- Order Confirmation Banner -->
-      <section aria-labelledby="order-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
         <div class="flex items-start gap-gutter-md">
           <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary-container text-light-secondary shrink-0">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+            <span class="material-symbols-outlined text-headline-md">check_circle</span>
           </span>
           <div class="flex flex-col gap-gutter-xs">
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Order #VL-2026-0418</span>
-              <span id="order-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-sm">Brief Submitted</span>
+              <span id="order-number-badge" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Order #VL-2026-0418</span>
+              <span id="order-status-pill" class="font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-sm">Loading…</span>
             </div>
-            <h1 id="order-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-              Campaign Creative Pack
-            </h1>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              Digital Marketing → Graphic Design • Assigned to Rohan Kulkarni
-            </p>
+            <h1 id="order-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Order Summary</h1>
+            <p id="order-meta" class="font-body text-body-md text-light-on-surface-variant">Loading order details…</p>
           </div>
         </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs shrink-0">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">First Draft Target</span>
-          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">Dec 6, 2026</span>
-        </div>
+        <button id="print-invoice-btn" type="button" class="no-print inline-flex items-center gap-1.5 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm hover:border-light-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md">print</span>
+          <span>Print GST Invoice</span>
+        </button>
       </section>
 
-      <!-- Main 2-Column Tracking & Payment Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-
-        <!-- Left 7 Columns: Fulfillment Timeline + Asset Upload -->
         <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-
-          <!-- 4-Step Fulfillment Timeline -->
-          <section aria-labelledby="timeline-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 id="timeline-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Order Progress</h2>
-
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface">Live Fulfillment Timeline</h2>
             <ol class="flex flex-col gap-gutter-md">
-              <li class="flex items-start gap-gutter-md">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
-                </span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">1. Request Logged</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Booking confirmed for aarav@northstarstudio.in</span>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-gutter-md">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
-                </span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">2. Brand Assets &amp; Copy</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Attach your logo SVG/PNG and ad headline copy below</span>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-gutter-md">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
-                </span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface-variant">3. First Draft Review</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Preview 8 creatives and leave feedback</span>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-gutter-md">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_zip</span>
-                </span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface-variant">4. Final Delivery</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Production exports + editable Figma files</span>
-                </div>
-              </li>
+              <li data-stage-step="1" class="flex items-start gap-gutter-md"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary shrink-0"><span class="material-symbols-outlined text-title-md">check</span></span><div><div class="font-title text-title-md">1. Request Logged</div><div class="text-body-sm text-light-on-surface-variant">Order registered &amp; assigned to specialist queue</div></div></li>
+              <li data-stage-step="2" class="flex items-start gap-gutter-md"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0"><span class="material-symbols-outlined text-title-md">upload_file</span></span><div><div class="font-title text-title-md">2. Assets, Docs &amp; QA Check</div><div class="text-body-sm text-light-on-surface-variant">Brand kits, ITR/GST docs, or BOQ/material specs verified</div></div></li>
+              <li data-stage-step="3" class="flex items-start gap-gutter-md"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0"><span class="material-symbols-outlined text-title-md">brush</span></span><div><div class="font-title text-title-md">3. In Progress / Review</div><div class="text-body-sm text-light-on-surface-variant">Active execution, computation, dispatch or draft review</div></div></li>
+              <li data-stage-step="4" class="flex items-start gap-gutter-md"><span data-stage-dot class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0"><span class="material-symbols-outlined text-title-md">folder_zip</span></span><div><div class="font-title text-title-md">4. Final Delivery &amp; Invoice Closure</div><div class="text-body-sm text-light-on-surface-variant">Deliverables, e-way receipt, or acknowledgement uploaded</div></div></li>
             </ol>
           </section>
 
-          <!-- Upload Assets & Advisor Notes -->
-          <section aria-labelledby="assets-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 id="assets-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Upload Brand Assets</h2>
-
-            <label class="border border-dashed border-light-outline rounded-md bg-light-surface-container-low p-gutter-lg flex flex-col items-center gap-gutter-sm text-center cursor-pointer hover:bg-light-surface-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">cloud_upload</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Select logo, guidelines, or copy doc</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PNG, SVG, PDF, or DOCX up to 25 MB</span>
+          <section class="no-print bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface">Document &amp; Asset Vault (Persistent Upload)</h2>
+            <label class="border border-dashed border-light-outline-variant rounded-md bg-light-surface-container-low p-gutter-lg flex flex-col items-center gap-2 text-center cursor-pointer hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-headline-md text-light-primary">cloud_upload</span>
+              <span class="font-label text-label-lg">Upload Form 16, GSTR-2B, Brand SVG, or Site BOQ</span>
+              <span class="text-body-sm text-light-on-surface-variant">Stored cleanly under your Order ID (up to 5 MB per file)</span>
               <input id="asset-upload-input" type="file" multiple class="sr-only">
             </label>
-
-            <ul id="uploaded-files-list" class="flex flex-col gap-gutter-xs">
-              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">northstar-logo-pack.svg</span>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Ready</span>
-              </li>
-            </ul>
+            <ul id="uploaded-files-list" class="flex flex-col gap-2"></ul>
           </section>
-
         </div>
 
-        <!-- Right 5 Columns: Invoice & Payment Summary -->
         <aside class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Invoice Summary</h2>
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-light-on-surface">Tax Invoice Summary</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">GSTIN 27AABCV4821K1Z9</span>
+          </div>
+
+          <div id="order-items-list" class="flex flex-col gap-2 bg-light-surface-container-low border border-light-outline-variant rounded p-3"></div>
 
           <dl class="flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Campaign Creative Pack</dt>
-              <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹6,500</dd>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">GST (18%)</dt>
-              <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,170</dd>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-              <dt data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Total Payable</dt>
-              <dd data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">₹7,670</dd>
-            </div>
+            <div class="flex justify-between text-body-md"><dt class="text-light-on-surface-variant">Subtotal</dt><dd id="inv-subtotal" class="font-mono tabular-nums">₹6,500</dd></div>
+            <div id="inv-discount-row" class="hidden justify-between text-body-md text-light-secondary"><dt>Bundle / Coupon Savings</dt><dd id="inv-discount" class="font-mono tabular-nums">-₹0</dd></div>
+            <div class="flex justify-between text-body-md"><dt class="text-light-on-surface-variant">GST (18%)</dt><dd id="inv-gst" class="font-mono tabular-nums">₹1,170</dd></div>
+            <div class="flex justify-between pt-2 border-t border-light-outline-variant"><dt class="font-label text-label-lg">Total Payable</dt><dd id="inv-total" class="font-headline text-headline-md text-light-primary tabular-nums">₹7,670</dd></div>
           </dl>
 
-          <span id="payment-status" role="status" aria-live="polite" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-secondary">
-            Payment confirmed • Receipt #INV-0418 issued.
-          </span>
-
-          <!-- COMPONENT: button-primary -->
-          <button id="pay-confirm-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-            <span data-design-text-token="label-lg">Pay ₹7,670 &amp; Start Work</span>
+          <span id="payment-status" role="status" aria-live="polite" class="hidden font-body text-body-sm text-light-secondary"></span>
+          <button id="pay-confirm-btn" type="button" class="no-print w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span>Pay &amp; Confirm Work</span>
           </button>
-
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
-            GST tax invoice generated automatically upon confirmation.
-          </p>
+          <p class="text-body-sm text-light-on-surface-variant text-center">Print-ready GST tax invoice generated upon confirmation (Razorpay/UPI gateway ready).</p>
         </aside>
-
       </div>
-
     </main>
 
-    <!-- Footer (Verbatim Shell Parity) -->
     <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-          © 2026 Verve &amp; Ledger Advisory. Digital Marketing &amp; Statutory Accounting.
-        </span>
-        <div class="flex items-center gap-gutter-lg">
-          <a href="../dashboard/DashboardPage.html#about" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">About</a>
-          <a href="../explore/ExploreServicesPage.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Services</a>
-          <a href="../portfolio/UserPortfolioPage.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Portfolio</a>
-          <a href="../dashboard/DashboardPage.html#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Contact</a>
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-sm">
+        <span class="text-light-on-surface-variant">© 2026 Verve &amp; Ledger Advisory • Order &amp; Document Portal.</span>
+        <div class="flex items-center gap-4">
+          <a href="../dashboard/DashboardPage.html#about" class="hover:text-light-primary">Dashboard</a>
+          <a href="/portal" class="hover:text-light-primary">Client Portal</a>
+          <a href="/admin" class="hover:text-light-primary">Advisor Admin</a>
         </div>
       </div>
     </footer>
-
   </div>
 
-  <script>
-    (function () {
-      var uploadInput = document.getElementById('asset-upload-input');
-      var filesList = document.getElementById('uploaded-files-list');
-      if (uploadInput && filesList) {
-        uploadInput.addEventListener('change', function () {
-          Array.prototype.slice.call(uploadInput.files || []).forEach(function (file) {
-            var li = document.createElement('li');
-            li.className = 'flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant';
-            li.innerHTML = '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface"></span><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Ready</span>';
-            li.querySelector('span').textContent = file.name;
-            filesList.appendChild(li);
-          });
-        });
-      }
-
-      var payBtn = document.getElementById('pay-confirm-btn');
-      var payStatus = document.getElementById('payment-status');
-      var orderPill = document.getElementById('order-status-pill');
-      if (payBtn && payStatus) {
-        payBtn.addEventListener('click', function () {
-          payStatus.classList.remove('hidden');
-          if (orderPill) orderPill.textContent = 'In Production';
-          payBtn.disabled = true;
-          payBtn.classList.add('opacity-70', 'cursor-not-allowed');
-          payBtn.querySelector('span').textContent = 'Paid • Receipt #INV-0418';
-        });
-      }
-    })();
-  </script>
-
-
+  <script src="/assets/verve-app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function () { window.VerveApp.initOrderTracking(); });</script>
 </body></html>

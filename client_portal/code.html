@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal — Verve &amp; Ledger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#973311', 'light-on-primary': '#FFFFFF', 'light-secondary': '#396759', 'light-secondary-container': '#B9EAD8',
+            'light-surface': '#FFF8F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#FFF1ED',
+            'light-on-surface': '#241916', 'light-on-surface-variant': '#57423C', 'light-outline-variant': '#DEC0B8',
+          },
+          fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/verve-theme.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-3">
+        <a href="/dashboard/DashboardPage.html" class="flex items-center gap-2"><img src="/assets/verve-ledger-logo.svg" alt="Verve &amp; Ledger" class="w-8 h-8 rounded"><span class="font-title text-lg">Client Portal</span></a>
+        <div class="flex items-center gap-2">
+          <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant"><span data-theme-icon class="material-symbols-outlined">dark_mode</span></button>
+          <button type="button" data-auth-open class="px-3 py-2 rounded border border-light-outline-variant text-sm"><span data-auth-label>Sign In</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-2xl">My Orders, Documents &amp; GST Invoices</h1>
+          <p class="text-sm text-light-on-surface-variant">Sign in with your booking email OTP—or look up any email directly during local preview.</p>
+        </div>
+        <div class="flex gap-2">
+          <input id="portal-email-input" type="email" placeholder="aarav@northstarstudio.in" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-sm">
+          <button id="portal-load-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary text-sm font-semibold">Load Orders</button>
+        </div>
+      </section>
+
+      <div id="portal-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </main>
+  </div>
+  <script src="/assets/verve-app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var App = window.VerveApp;
+      var listEl = document.getElementById('portal-orders-list');
+      var emailEl = document.getElementById('portal-email-input');
+
+      function fetchOrders(email) {
+        if (!email) {
+          listEl.innerHTML = '<div class="col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 text-center text-sm text-light-on-surface-variant">Enter your email (try <strong>aarav@northstarstudio.in</strong>) or click <strong>Sign In</strong> to view your orders.</div>';
+          return;
+        }
+        var sess = App.getSession();
+        fetch('/api/requests?email=' + encodeURIComponent(email), { headers: sess ? { Authorization: 'Bearer ' + sess.token } : {} })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var rows = d.requests || [];
+            if (rows.length === 0) {
+              listEl.innerHTML = '<div class="col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 text-center text-sm">No bookings found for <strong>' + App.escapeHtml(email) + '</strong>.</div>';
+              return;
+            }
+            listEl.innerHTML = rows.map(function (o) {
+              return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-3">' +
+                '<div>' +
+                  '<div class="flex justify-between items-center mb-1"><span class="font-mono text-xs text-light-on-surface-variant">#' + App.escapeHtml(o.orderNumber || o.id) + '</span><span class="text-xs px-2 py-0.5 rounded bg-light-secondary-container text-light-secondary">' + App.escapeHtml(o.statusLabel) + '</span></div>' +
+                  '<h2 class="font-title text-lg">' + App.escapeHtml(o.tier || o.service) + '</h2>' +
+                  '<p class="text-sm text-light-on-surface-variant mt-1">Specialist: ' + App.escapeHtml(o.specialist) + ' • Files: ' + (o.files || []).length + '</p>' +
+                '</div>' +
+                '<div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">' +
+                  '<span class="font-mono font-semibold text-light-primary">' + App.formatINR(o.totalPayable || 0) + ' (' + App.escapeHtml(o.paymentStatus) + ')</span>' +
+                  '<a href="/orders/OrderTrackingPage.html?id=' + encodeURIComponent(o.id) + '" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-xs font-semibold">Open Tracker →</a>' +
+                '</div>' +
+              '</article>';
+            }).join('');
+          });
+      }
+
+      document.getElementById('portal-load-btn').addEventListener('click', function () { fetchOrders(emailEl.value.trim()); });
+      window.addEventListener('vl:authchange', function () {
+        var s = App.getSession();
+        if (s && s.email) { emailEl.value = s.email; fetchOrders(s.email); }
+      });
+
+      var initSess = App.getSession();
+      emailEl.value = initSess ? initSess.email : 'aarav@northstarstudio.in';
+      fetchOrders(emailEl.value);
+    });
+  </script>
+</body></html>

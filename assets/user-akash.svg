@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Akash Gawari profile portrait">
+  <rect width="120" height="120" fill="#FAF0EC"/>
+  <circle cx="60" cy="60" r="56" fill="#F4E6E0"/>
+  <path d="M22 120C24 94 39 84 60 84C81 84 96 94 98 120H22Z" fill="#B8835B"/>
+  <path d="M49 84L60 97L71 84H49Z" fill="#FFF8F6"/>
+  <path d="M51 74H69V86C69 90 65 93 60 93C55 93 51 90 51 86V74Z" fill="#CE9673"/>
+  <ellipse cx="60" cy="52" rx="18.5" ry="22.5" fill="#D8A17F"/>
+  <path d="M40 48C40 30 49 22 61 22C74 22 80 32 79 48C74 37 68 33 58 34C49 35 44 40 40 48Z" fill="#241916"/>
+  <path d="M43 58C45 69 52 75 60 75C68 75 75 69 77 58C74 64 68 68 60 68C52 68 46 64 43 58Z" fill="#241916" opacity="0.85"/>
+  <circle cx="52" cy="51" r="1.8" fill="#241916"/>
+  <circle cx="68" cy="51" r="1.8" fill="#241916"/>
+  <path d="M55 62C57.5 64.5 62.5 64.5 65 62" stroke="#FFF8F6" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

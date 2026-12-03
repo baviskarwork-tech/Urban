@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Sagar Baviskar profile portrait">
+  <rect width="120" height="120" fill="#FAF0EC"/>
+  <circle cx="60" cy="60" r="56" fill="#F4E6E0"/>
+  <path d="M22 120C24 94 39 84 60 84C81 84 96 94 98 120H22Z" fill="#2B3D38"/>
+  <path d="M47 84L60 100L73 84H47Z" fill="#FFF8F6"/>
+  <path d="M51 74H69V86C69 90 65 93 60 93C55 93 51 90 51 86V74Z" fill="#C99372"/>
+  <ellipse cx="60" cy="52" rx="19" ry="23" fill="#D59E7C"/>
+  <path d="M41 48C41 32 49 25 61 25C73 25 79 33 79 47C76 38 69 35 60 35C50 35 44 40 41 48Z" fill="#241916"/>
+  <path d="M42 57C44 69 51 76 60 76C69 76 76 69 78 57C76 64 70 69 60 69C50 69 44 64 42 57Z" fill="#241916" opacity="0.88"/>
+  <rect x="45" y="47" width="12" height="8" rx="2.5" stroke="#241916" stroke-width="1.8" fill="#FFF8F6" fill-opacity="0.18"/>
+  <rect x="63" y="47" width="12" height="8" rx="2.5" stroke="#241916" stroke-width="1.8" fill="#FFF8F6" fill-opacity="0.18"/>
+  <line x1="57" y1="50" x2="63" y2="50" stroke="#241916" stroke-width="1.8"/>
+  <circle cx="51" cy="51" r="1.6" fill="#241916"/>
+  <circle cx="69" cy="51" r="1.6" fill="#241916"/>
+  <path d="M54 62C57 65 63 65 66 62" stroke="#FFF8F6" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

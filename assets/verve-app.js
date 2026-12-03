@@ -1,6 +1,170 @@
 (function () {
   if (window.VerveApp) return;
 
+  /* Standalone Offline Android WebView API Bridge (only active inside Android APK) */
+  if (window.location.hostname === 'appassets.androidplatform.net' && typeof window.fetch === 'function') {
+    (function () {
+      var origFetch = window.fetch.bind(window);
+      var APK_ORDERS = 'hb_apk_orders_v1';
+      var APK_PARTNERS = 'hb_apk_partners_v1';
+      var COUPONS = {
+        WELCOME10: { type: 'percent', value: 10, max: 2000, min: 1000, minItems: 1, label: '10% off first booking (up to ₹2,000)' },
+        BUNDLE15: { type: 'percent', value: 15, max: 4500, min: 10000, minItems: 2, label: '15% off bundles above ₹10,000' },
+        GSTPRO500: { type: 'flat', value: 500, max: 500, min: 1499, pillars: ['tax-gst-accounting'], minItems: 1, label: 'Flat ₹500 off Tax & GST' },
+        KISHOR5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Kishor Gaikwad' },
+        HARSHAD5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Harshad Borse' },
+        SAGAR5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Sagar Baviskar' },
+        PAVAN5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Pavan Tungar' },
+        AKSHAY5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Akshay Pote' },
+        AKASH5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Akash Gawari' },
+        VIKRAM5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Vikram Dhongade' },
+        AMIT5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Amit Chalke' }
+      };
+      var STAGES = ['Request Logged', 'Assets & Docs Check', 'In Progress / Review', 'Final Delivery'];
+
+      function jsonRes(obj, status) {
+        return Promise.resolve(new Response(JSON.stringify(obj), {
+          status: status || 200,
+          headers: { 'content-type': 'application/json' }
+        }));
+      }
+
+      function getOrders() {
+        try {
+          var raw = localStorage.getItem(APK_ORDERS);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        var seed = [{
+          id: 'req_demo_0418', orderNumber: 'HB-2026-0418', type: 'booking',
+          email: 'aarav@northstarstudio.in', name: 'Aarav Mehta', location: 'pune',
+          service: 'Digital Marketing — Graphic Design & Packaging', tier: 'Campaign Creative Pack',
+          specialist: 'Kishor Gaikwad', items: [{ id: 'graphic-design', title: 'Campaign Creative Pack', service: 'Digital Marketing', pillar: 'digital-marketing', price: 6500, qty: 1 }],
+          subtotal: 6500, bundleDiscount: 0, couponCode: '', couponDiscount: 0, taxableAmount: 6500, gstAmount: 1170, totalPayable: 7670,
+          stageIndex: 2, statusLabel: STAGES[1], paymentStatus: 'pending', receiptNumber: '',
+          files: [{ name: 'northstar-logo-pack.svg', demo: true }], createdAt: new Date().toISOString()
+        }];
+        try { localStorage.setItem(APK_ORDERS, JSON.stringify(seed)); } catch (e) {}
+        return seed;
+      }
+
+      function saveOrders(list) {
+        try { localStorage.setItem(APK_ORDERS, JSON.stringify(list)); } catch (e) {}
+      }
+
+      function priceItems(items, rawPrice, code) {
+        var list = Array.isArray(items) ? items : [];
+        var sub = list.length ? list.reduce(function (s, i) { return s + (Number(String(i.price || 0).replace(/[^\d]/g, '')) || 0) * (Number(i.qty || 1)); }, 0) : (Number(String(rawPrice || 0).replace(/[^\d]/g, '')) || 0);
+        var pillars = {};
+        list.forEach(function (i) { if (i.pillar) pillars[i.pillar] = true; });
+        var bRate = list.length >= 3 && Object.keys(pillars).length >= 2 ? 0.10 : (list.length >= 2 ? 0.05 : 0);
+        var bDisc = Math.round(sub * bRate);
+        var afterB = Math.max(0, sub - bDisc);
+        var c = String(code || '').trim().toUpperCase();
+        var rule = c ? COUPONS[c] : null;
+        var err = '';
+        var cDisc = 0;
+        if (c) {
+          if (!rule) err = 'Coupon "' + c + '" is not recognized.';
+          else if (sub < rule.min) err = 'Minimum order ₹' + rule.min + ' required.';
+          else if (rule.minItems > 1 && list.length < rule.minItems) err = 'Applies to bundles with ' + rule.minItems + '+ services.';
+          else if (rule.pillars && list.length && !list.some(function (i) { return rule.pillars.indexOf(i.pillar) !== -1; })) err = 'Applies only to Tax & GST plans.';
+          else cDisc = Math.min(afterB, rule.max, rule.type === 'flat' ? rule.value : Math.round(afterB * rule.value / 100));
+        }
+        var taxBase = Math.max(0, afterB - cDisc);
+        var gst = Math.round(taxBase * 0.18);
+        return { subtotal: sub, bundleRate: bRate, bundleDiscount: bDisc, couponCode: rule && !err ? c : '', couponLabel: rule ? rule.label : '', couponDiscount: cDisc, couponError: err, taxableAmount: taxBase, gstAmount: gst, totalPayable: taxBase + gst };
+      }
+
+      window.fetch = function (input, init) {
+        var u = new URL(typeof input === 'string' ? input : input.url, window.location.origin);
+        var path = u.pathname;
+        if (!path.startsWith('/api/')) return origFetch(input, init);
+        var method = ((init && init.method) || 'GET').toUpperCase();
+        var body = {};
+        try { body = init && init.body ? JSON.parse(init.body) : {}; } catch (e) {}
+
+        if (path === '/api/health') return jsonRes({ status: 'ok', service: 'hisaab-build-android' });
+        if (path === '/api/catalog') return origFetch('/data/catalog.json');
+        if (path === '/api/coupons/validate' && method === 'POST') {
+          var p = priceItems(body.items, body.subtotal, body.code || body.couponCode);
+          if (p.couponError) return jsonRes({ valid: false, error: p.couponError }, 400);
+          return jsonRes(Object.assign({ valid: true }, p));
+        }
+        if (path === '/api/auth/request-otp') return jsonRes({ ok: true, identifier: body.email, devOtp: '482910' });
+        if (path === '/api/auth/verify-otp') {
+          var isAdmin = body.passkey === 'HB-ADMIN-2026' || body.passkey === 'VL-ADMIN-2026';
+          return jsonRes({ ok: true, token: 'apk_local_token', email: body.email || 'admin@hisaabandbuild.in', role: isAdmin ? 'admin' : 'client' });
+        }
+        if (path === '/api/auth/logout') return jsonRes({ ok: true });
+        if (path === '/api/partners' && method === 'POST') {
+          var pts = JSON.parse(localStorage.getItem(APK_PARTNERS) || '[]');
+          var pt = Object.assign({ id: 'ptr_' + Date.now().toString(36) }, body);
+          pts.push(pt);
+          localStorage.setItem(APK_PARTNERS, JSON.stringify(pts));
+          return jsonRes({ ok: true, partnerId: pt.id }, 201);
+        }
+        if (path === '/api/partners' && method === 'GET') return jsonRes({ partners: JSON.parse(localStorage.getItem(APK_PARTNERS) || '[]').reverse() });
+
+        if (path === '/api/requests' && method === 'GET') {
+          var qEmail = (u.searchParams.get('email') || '').toLowerCase();
+          var all = getOrders().slice().reverse();
+          return jsonRes({ requests: qEmail ? all.filter(function (o) { return (o.email || '').toLowerCase() === qEmail; }) : all });
+        }
+        if (path === '/api/requests' && method === 'POST') {
+          var orders = getOrders();
+          var items = Array.isArray(body.items) && body.items.length ? body.items : [{ id: body.subId || 'svc', title: body.tier || body.service || 'Service', pillar: body.pillar || '', price: body.price || 0, qty: 1 }];
+          var pr = priceItems(items, body.price, body.couponCode);
+          if (body.couponCode && pr.couponError) return jsonRes({ error: pr.couponError }, 400);
+          var seq = String(orders.length + 419).padStart(4, '0');
+          var rec = {
+            id: 'req_' + Date.now().toString(36), orderNumber: 'HB-2026-' + seq,
+            type: body.type || 'booking', email: body.email || '', name: body.name || '',
+            service: body.service || items.map(function (i) { return i.title; }).join(' + '),
+            tier: body.tier || items[0].title, specialist: body.specialist || 'Any Available Specialist',
+            notes: body.notes || '', items: items, subtotal: pr.subtotal, bundleDiscount: pr.bundleDiscount,
+            couponCode: pr.couponCode, couponDiscount: pr.couponDiscount, taxableAmount: pr.taxableAmount,
+            gstAmount: pr.gstAmount, totalPayable: pr.totalPayable, stageIndex: 1, statusLabel: STAGES[0],
+            paymentStatus: 'pending', receiptNumber: '', files: [], createdAt: new Date().toISOString()
+          };
+          orders.push(rec);
+          saveOrders(orders);
+          return jsonRes({ ok: true, requestId: rec.id, orderNumber: rec.orderNumber, record: rec }, 201);
+        }
+        var mFile = path.match(/^\/api\/requests\/([^/]+)\/files$/);
+        if (mFile && method === 'POST') {
+          var list = getOrders();
+          var lk = decodeURIComponent(mFile[1]).toLowerCase();
+          var idx = list.findIndex(function (o) { return o.id.toLowerCase() === lk || (o.orderNumber || '').toLowerCase() === lk; });
+          if (idx === -1) return jsonRes({ error: 'Order not found' }, 404);
+          list[idx].files = (list[idx].files || []).concat([{ name: body.filename || 'document.pdf', demo: true }]);
+          saveOrders(list);
+          return jsonRes({ ok: true, request: list[idx] }, 201);
+        }
+        var mId = path.match(/^\/api\/requests\/([^/]+)$/);
+        if (mId) {
+          var ords = getOrders();
+          var rawLk = decodeURIComponent(mId[1]).toLowerCase();
+          var idLk = (rawLk === 'hb-2026-0418' || rawLk === 'vl-2026-0418') ? 'req_demo_0418' : rawLk;
+          var pos = ords.findIndex(function (o) { return o.id.toLowerCase() === idLk || (o.orderNumber || '').toLowerCase() === idLk; });
+          if (pos === -1) return jsonRes({ error: 'Order not found' }, 404);
+          if (method === 'PATCH') {
+            if (body.paymentStatus === 'paid') {
+              ords[pos].paymentStatus = 'paid';
+              ords[pos].receiptNumber = 'INV-' + (ords[pos].orderNumber || '0418').split('-').pop();
+            }
+            if (body.stageIndex >= 1 && body.stageIndex <= 4) {
+              ords[pos].stageIndex = body.stageIndex;
+              ords[pos].statusLabel = STAGES[body.stageIndex - 1];
+            }
+            saveOrders(ords);
+          }
+          return jsonRes({ ok: true, request: ords[pos] });
+        }
+        return origFetch(input, init);
+      };
+    })();
+  }
+
   var STORAGE_BUNDLE = 'vl_bundle_v1';
   var STORAGE_THEME = 'vl_theme_v1';
   var STORAGE_LOC = 'vl_location_v1';

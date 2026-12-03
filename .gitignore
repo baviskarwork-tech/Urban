@@ -1,6 +1,7 @@
 node_modules/
 data/*
 !data/catalog.json
+android_app/build/
 .env
 .env.*
 !.env.example

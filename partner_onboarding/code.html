@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register as Specialist or Supplier — Hisaab &amp; Build</title>
+  <title>Register as Consultant or Partner — ARVIX Consultancy</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/arvix-logo.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -10,9 +11,9 @@
       theme: {
         extend: {
           colors: {
-            'light-primary': '#9A3412', 'light-on-primary': '#FFFFFF', 'light-secondary': '#1F5E4B', 'light-secondary-container': '#D1FAE5',
-            'light-surface': '#FCF8F5', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F9F1EC',
-            'light-on-surface': '#1F1815', 'light-on-surface-variant': '#5E4D47', 'light-outline-variant': '#E5D3CB',
+            'light-primary': '#0B2545', 'light-on-primary': '#FFFFFF', 'light-secondary': '#15803D', 'light-secondary-container': '#DCFCE7',
+            'light-surface': '#F8FAFC', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F1F5F9',
+            'light-on-surface': '#0F172A', 'light-on-surface-variant': '#475569', 'light-outline-variant': '#CBD5E1',
           },
           fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'] },
         },
@@ -27,7 +28,7 @@
   <div class="min-h-screen flex flex-col">
     <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="/dashboard/DashboardPage.html" class="flex items-center gap-2"><img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-8 h-8 rounded"><span class="font-title text-lg">Hisaab &amp; Build Partners</span></a>
+        <a href="/dashboard/DashboardPage.html" class="flex items-center gap-2"><img src="/assets/arvix-logo.svg" alt="ARVIX" class="w-8 h-8 rounded"><span class="font-title text-lg">ARVIX Partners</span></a>
         <a href="/dashboard/DashboardPage.html" class="text-sm text-light-primary hover:underline">← Back to Website</a>
       </div>
     </header>
@@ -35,30 +36,34 @@
     <main class="flex-1 max-w-3xl w-full mx-auto px-6 py-10">
       <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 flex flex-col gap-6">
         <div>
-          <span class="inline-block text-xs px-2.5 py-1 rounded bg-light-secondary-container text-light-secondary mb-2">Specialist &amp; Material Supplier Network</span>
-          <h1 class="font-headline text-3xl">Register as a Specialist or Material Supplier</h1>
-          <p class="text-sm text-light-on-surface-variant mt-1">Join our vetted network of Brand Designers, CAs/Tax Practitioners, Civil/MEP Engineers, and Industrial Material Mills across Pune, Nashik, Mumbai &amp; Pan-India.</p>
+          <span class="inline-block text-xs px-2.5 py-1 rounded bg-light-secondary-container text-light-secondary mb-2">Consultant &amp; Vendor Partner Network</span>
+          <h1 class="font-headline text-3xl">Register as a Consultant or Vendor Partner</h1>
+          <p class="text-sm text-light-on-surface-variant mt-1">Join ARVIX across Digital Marketing, HR &amp; Talent, Accounts &amp; GST, Purchase &amp; Procurement, Business Operations, Client/Vendor Governance, Process Consulting &amp; Creative Branding.</p>
         </div>
 
         <form id="partner-form" class="flex flex-col gap-4" novalidate>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label class="flex flex-col gap-1 text-sm font-medium">Partner Role
               <select id="p-type" class="px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest">
-                <option value="specialist">Verified Specialist (Designer / CA / Engineer)</option>
-                <option value="supplier">B2B Material Supplier / Mill Vendor</option>
+                <option value="specialist">Verified Practice Lead / Consultant</option>
+                <option value="vendor">Empanelled Procurement / Vendor Partner</option>
               </select>
             </label>
-            <label class="flex flex-col gap-1 text-sm font-medium">Practice Pillar
+            <label class="flex flex-col gap-1 text-sm font-medium">ARVIX Service Pillar
               <select id="p-pillar" class="px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest">
-                <option value="digital-marketing">Digital Marketing &amp; Design</option>
-                <option value="tax-gst-accounting">Tax, GST &amp; Accounting</option>
-                <option value="material-trading">Material Trading &amp; Supply</option>
-                <option value="project-engineering">Project Engineering &amp; BOQ</option>
+                <option value="digital-marketing">Digital Marketing &amp; Social Media</option>
+                <option value="hr-recruitment">HR &amp; Recruitment Support</option>
+                <option value="accounts-documentation">Accounts &amp; Documentation Support</option>
+                <option value="purchase-procurement">Purchase &amp; Procurement Support</option>
+                <option value="admin-operations">Administration &amp; Business Operations</option>
+                <option value="client-vendor-mgmt">Client &amp; Vendor Management</option>
+                <option value="business-consultancy">Business Process &amp; Management Consultancy</option>
+                <option value="branding-creative">Branding &amp; Creative Services</option>
               </select>
             </label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label class="flex flex-col gap-1 text-sm font-medium">Full Name / Firm Name<input id="p-name" type="text" required placeholder="Neha Joshi / Sahyadri Steels" class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
+            <label class="flex flex-col gap-1 text-sm font-medium">Full Name / Firm Name<input id="p-name" type="text" required placeholder="Neha Joshi / Sahyadri Advisory" class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
             <label class="flex flex-col gap-1 text-sm font-medium">Work Email<input id="p-email" type="email" required placeholder="partner@company.in" class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -66,7 +71,7 @@
             <label class="flex flex-col gap-1 text-sm font-medium">City / Hub<input id="p-city" type="text" value="Pune" class="px-3 py-2.5 rounded border border-light-outline-variant"></label>
             <label class="flex flex-col gap-1 text-sm font-medium">GSTIN (Optional)<input id="p-gstin" type="text" placeholder="27AAAAA0000A1Z5" class="px-3 py-2.5 rounded border border-light-outline-variant uppercase"></label>
           </div>
-          <label class="flex flex-col gap-1 text-sm font-medium">Experience, Catalog &amp; Portfolio Link<textarea id="p-exp" rows="3" placeholder="Years of experience, certifications, material HSN grades, or portfolio URL..." class="px-3 py-2.5 rounded border border-light-outline-variant"></textarea></label>
+          <label class="flex flex-col gap-1 text-sm font-medium">Experience, Credentials &amp; Portfolio Link<textarea id="p-exp" rows="3" placeholder="Years of practice, certifications, compliance/procurement track record, or portfolio URL..." class="px-3 py-2.5 rounded border border-light-outline-variant"></textarea></label>
           <div id="p-status" class="hidden text-sm p-3 rounded"></div>
           <button type="submit" class="py-3 rounded bg-light-primary text-light-on-primary font-semibold">Submit Partner Application</button>
         </form>
@@ -77,9 +82,10 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var App = window.VerveApp;
-      if (new URLSearchParams(window.location.search).get('type') === 'supplier') {
-        document.getElementById('p-type').value = 'supplier';
-        document.getElementById('p-pillar').value = 'material-trading';
+      var qType = new URLSearchParams(window.location.search).get('type');
+      if (qType === 'vendor' || qType === 'supplier') {
+        document.getElementById('p-type').value = 'vendor';
+        document.getElementById('p-pillar').value = 'purchase-procurement';
       }
       var form = document.getElementById('partner-form');
       var stat = document.getElementById('p-status');

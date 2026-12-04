@@ -1,9 +1,10 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hisaab &amp; Build — Brand, Tax &amp; GST, Material Trading &amp; Project Engineering</title>
+  <title>ARVIX — Business &amp; Professional Consultancy</title>
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#9A3412">
+  <link rel="icon" type="image/svg+xml" href="/assets/arvix-logo.svg">
+  <meta name="theme-color" content="#0B2545">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -12,22 +13,22 @@
       theme: {
         extend: {
           colors: {
-            'accent-amber': '#D97706', 'success': '#1E6B52', 'on-success': '#FFFFFF',
-            'light-primary': '#9A3412', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#7C2D12',
-            'light-secondary': '#1F5E4B', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#D1FAE5',
-            'light-tertiary': '#0B556E', 'light-on-tertiary': '#FFFFFF', 'light-on-tertiary-container': '#E0F2FE',
-            'light-error': '#BA1A1A', 'light-error-container': '#FFDAD6', 'light-on-error-container': '#93000A',
-            'light-background': '#FCF8F5', 'light-surface': '#FCF8F5',
-            'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F9F1EC', 'light-surface-container': '#F4E6DF',
-            'light-on-surface': '#1F1815', 'light-surface-variant': '#F6E0D6', 'light-on-surface-variant': '#5E4D47',
-            'light-outline': '#8B716A', 'light-outline-variant': '#E5D3CB', 'light-inverse-surface': '#3A2D2A', 'light-inverse-on-surface': '#FFF4EE',
+            'accent-amber': '#C68B2C', 'success': '#15803D', 'on-success': '#FFFFFF',
+            'light-primary': '#0B2545', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#13315C',
+            'light-secondary': '#15803D', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#DCFCE7',
+            'light-tertiary': '#0369A1', 'light-on-tertiary': '#FFFFFF', 'light-on-tertiary-container': '#E0F2FE',
+            'light-error': '#B91C1C', 'light-error-container': '#FEE2E2', 'light-on-error-container': '#991B1B',
+            'light-background': '#F8FAFC', 'light-surface': '#F8FAFC',
+            'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F1F5F9', 'light-surface-container': '#E2E8F0',
+            'light-on-surface': '#0F172A', 'light-surface-variant': '#E2E8F0', 'light-on-surface-variant': '#475569',
+            'light-outline': '#64748B', 'light-outline-variant': '#CBD5E1', 'light-inverse-surface': '#0B2545', 'light-inverse-on-surface': '#F8FAFC',
           },
           borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', 'full': '9999px' },
           spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
           fontFamily: { 'display': ['"Outfit"', 'sans-serif'], 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'label': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
           fontSize: {
-            'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
-            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
             'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
             'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '600' }],
             'headline-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
@@ -47,12 +48,12 @@
   <div class="min-h-screen flex flex-col">
 
     <!-- Top Navigation Shell -->
-    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-[#0F172A] border-b border-light-outline-variant dark:border-[#2B3D63]">
       <div class="max-w-6xl mx-auto px-page-margin py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 shrink-0">
           <a href="#about" class="flex items-center gap-2 shrink-0">
-            <img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-9 h-9 rounded shrink-0">
-            <span class="font-title text-title-lg text-light-on-surface shrink-0 whitespace-nowrap">Hisaab <span class="text-light-primary">&amp;</span> Build</span>
+            <img src="/assets/arvix-logo.svg" alt="ARVIX" class="w-9 h-9 rounded shrink-0">
+            <span class="font-title text-title-lg text-light-on-surface shrink-0 whitespace-nowrap">ARVIX <span class="text-[#C68B2C] text-label-sm font-label hidden sm:inline">Consultancy</span></span>
           </a>
           <div class="hidden xl:flex items-center gap-1 pl-2 border-l border-light-outline-variant shrink-0">
             <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">location_on</span>
@@ -74,13 +75,13 @@
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low" aria-label="Toggle dark mode"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
-          <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:border-light-primary">
+          <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low dark:bg-[#16223D] dark:text-[#F1F5F9] dark:hover:bg-[#1E293B]" aria-label="Toggle dark mode"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
+          <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low dark:bg-[#16223D] dark:text-[#F1F5F9] font-label text-label-sm text-light-on-surface hover:border-light-primary">
             <span class="material-symbols-outlined text-title-md">shopping_bag</span>
             <span class="hidden lg:inline">Bundle</span>
             <span data-bundle-count class="hidden px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary text-[11px] font-mono">0</span>
           </button>
-          <button type="button" data-auth-open class="inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low"><span data-auth-label>Sign In</span></button>
+          <button type="button" data-auth-open class="inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low dark:bg-[#16223D] dark:text-[#F1F5F9] dark:hover:bg-[#1E293B]"><span data-auth-label>Sign In</span></button>
           <a href="#contact" class="hidden xl:inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Get Quote</a>
         </div>
       </div>
@@ -88,30 +89,30 @@
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-section flex flex-col gap-section">
 
-      <!-- SECTION 1: ABOUT / HERO + INSTANT ESTIMATOR -->
+      <!-- SECTION 1: ABOUT / HERO + OFFICIAL ARVIX EMBLEM SHOWCASE -->
       <section id="about" aria-labelledby="about-heading" class="scroll-mt-24">
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary bg-light-secondary-container px-2.5 py-1 rounded-sm">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-[#C68B2C] bg-[#C68B2C]/10 border border-[#C68B2C]/30 px-2.5 py-1 rounded-sm">
                 <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
-                <span>4-Pillar Business Practice</span>
+                <span>Business Solutions. Professional Growth.</span>
               </span>
               <span id="hub-status-pill" class="font-label text-label-sm text-light-primary bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 rounded-sm">Hub: Pune &amp; Chakan</span>
             </div>
 
             <h1 id="about-heading" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Brand growth, tax compliance, materials &amp; site engineering in one place.
+              ARVIX Business &amp; Professional Consultancy across 8 integrated pillars.
             </h1>
 
             <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-              Hisaab &amp; Build connects your business with named specialists across <strong>Digital Marketing</strong>, <strong>Tax, GST &amp; Accounting</strong>, <strong>Material Trading &amp; Supply</strong>, and <strong>Project Engineering</strong>—with multi-service bundles, verified coupons, and live order tracking.
+              From <strong>Digital Marketing</strong>, <strong>HR &amp; Recruitment</strong>, <strong>Accounts &amp; Documentation</strong>, and <strong>Purchase &amp; Procurement</strong> to <strong>Operations</strong>, <strong>Client &amp; Vendor Management</strong>, <strong>Process Consultancy</strong>, and <strong>Branding</strong> — one desk, named specialists, and live tracking.
             </p>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <a href="#services" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
                 <span class="material-symbols-outlined text-title-md">arrow_downward</span>
-                <span>Explore Services</span>
+                <span>Explore 8 Services</span>
               </a>
               <a href="#portfolio" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">Meet 8 Specialists</a>
               <button type="button" id="open-estimator-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded border border-light-secondary text-light-secondary font-label text-label-lg hover:bg-light-secondary-container">
@@ -119,20 +120,21 @@
                 <span>Instant Estimator</span>
               </button>
             </div>
+
+            <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-light-outline-variant">
+              <div><span class="font-label text-[11px] text-light-on-surface-variant block">Core Pillars</span><span data-countup="8" data-suffix=" Services" class="font-headline text-title-lg text-light-on-surface tabular-nums">8 Services</span></div>
+              <div><span class="font-label text-[11px] text-light-on-surface-variant block">SLA Compliance</span><span data-countup="99.4" data-suffix="%" class="font-headline text-title-lg text-light-secondary tabular-nums">99.4%</span></div>
+              <div><span class="font-label text-[11px] text-light-on-surface-variant block">Bundle Savings</span><span data-countup="15" data-prefix="Up to " data-suffix="% Off" class="font-headline text-title-lg text-[#C68B2C] tabular-nums">Up to 15% Off</span></div>
+            </div>
           </div>
 
-          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-gutter-md">
-            <div class="vl-card-hover bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between">
-              <div><span class="font-label text-label-sm text-light-on-surface-variant block">Active Retained Clients</span><span data-countup="142" data-suffix="+ MSMEs" class="font-headline text-headline-md text-light-on-surface tabular-nums">142+ MSMEs</span></div>
-              <span class="material-symbols-outlined text-headline-md text-light-primary">groups</span>
-            </div>
-            <div class="vl-card-hover bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between">
-              <div><span class="font-label text-label-sm text-light-on-surface-variant block">On-Time ITR, GST &amp; Dispatch</span><span data-countup="99.4" data-suffix="%" class="font-headline text-headline-md text-light-secondary tabular-nums">99.4%</span></div>
-              <span class="material-symbols-outlined text-headline-md text-light-secondary">task_alt</span>
-            </div>
-            <div class="vl-card-hover bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between">
-              <div><span class="font-label text-label-sm text-light-on-surface-variant block">Bundle &amp; Promo Savings</span><span data-countup="15" data-prefix="Up to " data-suffix="% Off" class="font-headline text-headline-md text-light-primary tabular-nums">Up to 15% Off</span></div>
-              <span class="material-symbols-outlined text-headline-md text-light-primary">local_offer</span>
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="vl-card-hover bg-[#F8FAFC] border border-[#C68B2C]/40 rounded-md overflow-hidden shadow-sm">
+              <img src="/assets/arvix-banner.jpg" alt="ARVIX Business and Professional Consultancy — Business Solutions. Professional Growth." class="w-full h-auto max-h-72 object-contain bg-white p-2">
+              <div class="px-4 py-2.5 bg-light-primary text-light-on-primary flex items-center justify-between text-label-sm">
+                <span class="font-label">Official 8-Service Advisory Hub</span>
+                <span class="font-mono text-[#E0A83E]">EST. 2026</span>
+              </div>
             </div>
           </div>
         </div>
@@ -143,37 +145,37 @@
         <div class="flex items-end justify-between gap-2">
           <div>
             <h2 id="spotlight-heading" class="font-headline text-headline-md text-light-on-surface">In the Spotlight</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant">Curated cross-service bundles &amp; express launches. Use code <strong class="font-mono">BUNDLE15</strong> or <strong class="font-mono">WELCOME10</strong>.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Curated cross-service bundles &amp; express launches. Use code <strong class="font-mono">BUNDLE15</strong> or <strong class="font-mono">ARVIX10</strong>.</p>
           </div>
-          <a href="../explore/ExploreServicesPage.html" class="font-label text-label-sm text-light-primary hover:underline shrink-0">View All 12 →</a>
+          <a href="../explore/ExploreServicesPage.html" class="font-label text-label-sm text-light-primary hover:underline shrink-0">Explore All 24 →</a>
         </div>
         <div id="spotlight-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
       </section>
 
-      <!-- SECTION 3: SERVICES (4 PILLARS + LINKED FILTERS + ANIMATED SUB-SERVICES) -->
+      <!-- SECTION 3: SERVICES (ALL 8 ARVIX SERVICES IN 4x2 GRID + ANIMATED SUB-SERVICES) -->
       <section id="services" aria-labelledby="services-heading" class="scroll-mt-24 flex flex-col gap-gutter-lg">
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
             <div>
-              <h2 id="services-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Services</h2>
+              <h2 id="services-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">8 Core Consultancy Services</h2>
               <p class="font-body text-body-md text-light-on-surface-variant">Click a service card to filter matching specialists below, or toggle sub-services to inspect prices &amp; add to bundle.</p>
             </div>
             <div class="relative flex items-center w-full md:w-72 shrink-0">
               <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-md pointer-events-none">search</span>
-              <input id="service-search" type="search" placeholder="Search Design, GST, BOQ, Steel..." class="w-full pl-10 pr-3.5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-md">
+              <input id="service-search" type="search" placeholder="Search HR, GST, Procurement, SOP..." class="w-full pl-10 pr-3.5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-md">
             </div>
           </div>
 
           <!-- Multi-Facet Quick Filter Bar -->
           <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Service filters">
-            <button type="button" data-service-filter="all" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All Pillars (4)</button>
+            <button type="button" data-service-filter="all" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All Services (8)</button>
             <button type="button" data-service-filter="retainer" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Monthly Retainers</button>
             <button type="button" data-service-filter="24h" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">24 hr Express</button>
-            <button type="button" data-service-filter="onsite" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">On-Site / Dispatch Hub</button>
+            <button type="button" data-service-filter="onsite" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">On-Site / Hybrid</button>
             <button type="button" data-service-filter="remote" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Remote Pan-India</button>
           </div>
 
-          <!-- Primary 4 Services Row -->
+          <!-- Primary 8 Services (4x2 Grid on Desktop) -->
           <div id="services-main-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
 
           <!-- Animated Hidden Sub-Service Drawers -->
@@ -183,50 +185,50 @@
           <div id="service-detail-bar" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex flex-wrap items-center gap-2">
-                <span id="selected-service-title" class="font-title text-title-md text-light-on-surface">Graphic Design &amp; Packaging</span>
-                <span id="selected-service-price" class="font-mono text-label-sm text-light-primary bg-light-surface-container-lowest border border-light-outline-variant px-2 py-0.5 rounded-sm">From ₹6,500 • 3 days</span>
+                <span id="selected-service-title" class="font-title text-title-md text-light-on-surface">Social Media Growth &amp; Reels Engine</span>
+                <span id="selected-service-price" class="font-mono text-label-sm text-light-primary bg-light-surface-container-lowest border border-light-outline-variant px-2 py-0.5 rounded-sm">From ₹5,999 • 48 hrs</span>
               </div>
-              <p id="selected-service-desc" class="font-body text-body-sm text-light-on-surface-variant">Brand kits, D2C packaging dielines, brochures, and print collateral ready for production.</p>
+              <p id="selected-service-desc" class="font-body text-body-sm text-light-on-surface-variant">Monthly content calendar, branded LinkedIn/Instagram creatives, and campaign scheduling.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <button id="selected-add-bundle" type="button" class="px-3.5 py-2 rounded border border-light-primary text-light-primary font-label text-label-sm hover:bg-light-surface-container">+ Add to Bundle</button>
-              <a id="selected-service-detail-link" href="../service-detail/GraphicDesignDetail.html?sub=graphic-design" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">View Details</a>
-              <button id="selected-service-cta" type="button" data-select-service="Digital Marketing — Graphic Design &amp; Packaging" class="inline-flex items-center gap-1 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Book Selected →</button>
+              <a id="selected-service-detail-link" href="/service-detail/digital-marketing?sub=social-media-pack" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">View Details</a>
+              <button id="selected-service-cta" type="button" data-select-service="Digital Marketing &amp; Social Media — Social Media Growth &amp; Reels Engine" class="inline-flex items-center gap-1 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Book Selected →</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 4: HISAAB & BUILD PROMISE + HOW IT WORKS -->
+      <!-- SECTION 4: THE ARVIX PROMISE + HOW IT WORKS -->
       <section id="promise" aria-labelledby="promise-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
         <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
-          <h2 id="promise-heading" class="font-headline text-headline-md text-light-on-surface">The Hisaab &amp; Build Promise</h2>
+          <h2 id="promise-heading" class="font-headline text-headline-md text-light-on-surface">The ARVIX Advisory Promise</h2>
           <div id="promise-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"></div>
         </div>
         <aside class="lg:col-span-4 bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
-          <h3 class="font-title text-title-lg text-light-on-surface">How Booking Works</h3>
+          <h3 class="font-title text-title-lg text-light-on-surface">How Engagement Works</h3>
           <ol class="flex flex-col gap-3 text-body-sm">
-            <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm flex items-center justify-center shrink-0">1</span><span>Pick a service or build a multi-pillar bundle (5–10% auto-off).</span></li>
-            <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-sm flex items-center justify-center shrink-0">2</span><span>Choose your specialist &amp; apply a promo code at checkout.</span></li>
+            <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm flex items-center justify-center shrink-0">1</span><span>Pick a service or build a cross-pillar bundle (5–10% auto-off).</span></li>
+            <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-sm flex items-center justify-center shrink-0">2</span><span>Choose your specialist &amp; apply <strong class="font-mono">ARVIX10</strong> or <strong class="font-mono">BUNDLE15</strong>.</span></li>
             <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-label-sm flex items-center justify-center shrink-0">3</span><span>Upload docs &amp; track progress live in Order Tracking.</span></li>
           </ol>
           <a href="../orders/OrderTrackingPage.html" class="font-label text-label-sm text-light-primary hover:underline">Lookup an existing Order ID →</a>
         </aside>
       </section>
 
-      <!-- SECTION 5: PORTFOLIO & USER PROFILE (SINGLE SECTION: AUTO-SCROLL + SHOW ALL + LINKED FILTER + BOOK WITH USER) -->
+      <!-- SECTION 5: PORTFOLIO & SPECIALISTS (SINGLE SECTION: AUTO-SCROLL + SHOW ALL + LINKED FILTER + BOOK WITH SPECIALIST) -->
       <section id="portfolio" aria-labelledby="portfolio-heading" class="scroll-mt-24">
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 id="portfolio-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Portfolio &amp; User Profile</h2>
+                <h2 id="portfolio-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Portfolio &amp; Specialists</h2>
                 <span id="portfolio-sync-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-secondary font-label text-label-sm">
                   <span id="portfolio-sync-label"></span>
                   <button type="button" id="portfolio-sync-clear" class="font-bold ml-1">×</button>
                 </span>
               </div>
-              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">8 verified specialists across Digital Marketing, Tax &amp; GST, Material Trading, and Project Engineering—book directly with any member.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">8 verified practice leads mapped 1-to-1 across every ARVIX consultancy service — book directly with any specialist.</p>
             </div>
             <div class="flex items-center gap-gutter-sm shrink-0">
               <button id="portfolio-show-all-btn" type="button" aria-expanded="false" aria-controls="portfolio-all-view" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
@@ -246,10 +248,10 @@
           <div id="portfolio-all-view" class="hidden flex-col gap-gutter-md portfolio-grid-reveal">
             <div role="group" aria-label="Filter specialists" class="flex flex-wrap items-center gap-gutter-xs">
               <button type="button" data-dash-user-filter="all" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All (8)</button>
-              <button type="button" data-dash-user-filter="marketing-design" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Marketing &amp; Design</button>
-              <button type="button" data-dash-user-filter="tax-gst" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Tax &amp; GST</button>
-              <button type="button" data-dash-user-filter="trading" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Trading</button>
-              <button type="button" data-dash-user-filter="engineering" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Engineering</button>
+              <button type="button" data-dash-user-filter="marketing-brand" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Marketing &amp; Brand</button>
+              <button type="button" data-dash-user-filter="hr-accounts" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">HR &amp; Accounts</button>
+              <button type="button" data-dash-user-filter="procurement-vendor" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Procurement &amp; Vendor</button>
+              <button type="button" data-dash-user-filter="ops-consultancy" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Ops &amp; Consultancy</button>
             </div>
             <div id="portfolio-all-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
           </div>
@@ -268,19 +270,19 @@
           <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-md">
               <h2 id="contact-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Contact &amp; Office Hubs</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant">Book a 15-min callback slot, send a service inquiry, or visit our Pune HQ &amp; Chakan Dispatch Hub.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">Book a 15-min callback slot, send a service inquiry, or visit our Pune Advisory HQ &amp; Chakan Operations Desk.</p>
               <div class="flex flex-col gap-2 text-body-sm">
-                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary">mail</span><span>hello@hisaabandbuild.in</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary">mail</span><span>hello@arvixconsultancy.in</span></div>
                 <div class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary">call</span><span class="font-mono">+91 98204 51290</span></div>
-                <div class="flex items-start gap-2"><span class="material-symbols-outlined text-light-primary">location_on</span><span id="contact-hub-address">FC Road, Shivajinagar, Pune 411004 &amp; Chakan MIDC Dispatch Hub</span></div>
+                <div class="flex items-start gap-2"><span class="material-symbols-outlined text-light-primary">location_on</span><span id="contact-hub-address">FC Road, Shivajinagar, Pune 411004 &amp; Chakan MIDC Operations Desk</span></div>
               </div>
             </div>
 
             <!-- Interactive Hub Map Card -->
             <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md overflow-hidden">
-              <iframe title="Hisaab and Build Pune HQ Map" loading="lazy" class="w-full h-44 border-0" src="https://www.openstreetmap.org/export/embed.html?bbox=73.8350%2C18.5140%2C73.8520%2C18.5260&amp;layer=mapnik&amp;marker=18.5204%2C73.8446"></iframe>
+              <iframe title="ARVIX Pune HQ Map" loading="lazy" class="w-full h-44 border-0" src="https://www.openstreetmap.org/export/embed.html?bbox=73.8350%2C18.5140%2C73.8520%2C18.5260&amp;layer=mapnik&amp;marker=18.5204%2C73.8446"></iframe>
               <div class="px-3 py-2 flex items-center justify-between text-label-sm border-t border-light-outline-variant">
-                <span>Pune HQ (FC Road) • Chakan Dispatch Hub</span>
+                <span>Pune HQ (FC Road) • Chakan Operations Desk</span>
                 <a target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Fergusson+College+Road+Pune" class="text-light-primary hover:underline">Get Directions →</a>
               </div>
             </div>
@@ -295,22 +297,18 @@
               <label class="flex flex-col gap-1">
                 <span class="font-label text-label-lg">Service &amp; Sub-service</span>
                 <select id="contact-service" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
-                  <option value="Digital Marketing — Graphic Design &amp; Packaging">Digital Marketing — Graphic Design &amp; Packaging</option>
-                  <option value="Digital Marketing — Brand Identity &amp; Pitch Decks">Digital Marketing — Brand Identity &amp; Pitch Decks</option>
-                  <option value="Digital Marketing — Performance Ads, SEO &amp; Social">Digital Marketing — Performance Ads, SEO &amp; Social</option>
-                  <option value="Tax, GST &amp; Accounting — ITR Filing (1–4)">Tax, GST &amp; Accounting — ITR Filing (1–4)</option>
-                  <option value="Tax, GST &amp; Accounting — GST Registration &amp; Returns">Tax, GST &amp; Accounting — GST Registration &amp; Returns</option>
-                  <option value="Tax, GST &amp; Accounting — TDS &amp; Statutory Compliance">Tax, GST &amp; Accounting — TDS &amp; Statutory Compliance</option>
-                  <option value="Material Trading &amp; Supply — Spot Sourcing">Material Trading &amp; Supply — Spot Sourcing</option>
-                  <option value="Material Trading &amp; Supply — Bulk Order &amp; Dispatch">Material Trading &amp; Supply — Bulk Order &amp; Dispatch</option>
-                  <option value="Material Trading &amp; Supply — Monthly Supply Contract">Material Trading &amp; Supply — Monthly Supply Contract</option>
-                  <option value="Project Engineering — BOQ &amp; Cost Estimation">Project Engineering — BOQ &amp; Cost Estimation</option>
-                  <option value="Project Engineering — Turnkey Site Execution &amp; MEP">Project Engineering — Turnkey Site Execution &amp; MEP</option>
-                  <option value="Project Engineering — QA &amp; Material Inspection">Project Engineering — QA &amp; Material Inspection</option>
+                  <option value="Digital Marketing &amp; Social Media — Social Media Growth &amp; Reels Engine">Digital Marketing — Social Media Growth</option>
+                  <option value="HR &amp; Recruitment Support — End-to-End Talent Hiring">HR &amp; Recruitment — Talent Hiring</option>
+                  <option value="Accounts &amp; Documentation Support — Monthly GST &amp; Ledger">Accounts &amp; Docs — Monthly GST &amp; Ledger</option>
+                  <option value="Purchase &amp; Procurement Support — Vendor RFQ &amp; Rate Comparison">Purchase &amp; Procurement — Vendor RFQ</option>
+                  <option value="Administration &amp; Business Operations — Daily Operations Retainer">Admin &amp; Operations — Operations Retainer</option>
+                  <option value="Client &amp; Vendor Management — Vendor Onboarding &amp; SLAs">Client &amp; Vendor Mgmt — Vendor SLAs</option>
+                  <option value="Business Process &amp; Management Consultancy — Workflow Redesign &amp; KPI Dashboards">Process Consultancy — KPI Dashboards</option>
+                  <option value="Branding &amp; Creative Services — Complete Brand Identity Kit">Branding &amp; Creative — Brand Identity Kit</option>
                 </select>
               </label>
               <label class="flex flex-col gap-1">
-                <span class="font-label text-label-lg">Preferred Specialist &amp; 15-min Slot</span>
+                <span class="font-label text-label-lg">Preferred 15-min Consultation Slot</span>
                 <select id="contact-slot" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
                   <option value="Email Brief Only">Email Brief Only (24h reply)</option>
                   <option value="Tomorrow 10:30 AM IST">Callback: Tomorrow 10:30 AM IST</option>
@@ -320,8 +318,8 @@
               </label>
             </div>
             <label class="flex flex-col gap-1">
-              <span class="font-label text-label-lg">Project, filing, or material details</span>
-              <textarea id="contact-notes" rows="3" placeholder="Share brand scope, assessment year / GST period, steel/packaging tonnage, or site plot city..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md"></textarea>
+              <span class="font-label text-label-lg">Scope, team size, compliance, or procurement details</span>
+              <textarea id="contact-notes" rows="3" placeholder="Share hiring headcount, GST period, vendor RFQ count, or branding scope..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md"></textarea>
             </label>
             <div class="flex flex-wrap items-center justify-between gap-gutter-md">
               <span id="contact-status" role="status" aria-live="polite" class="font-body text-body-sm text-light-secondary hidden"></span>
@@ -333,33 +331,33 @@
 
     </main>
 
-    <!-- UPGRADED 4-COLUMN MEGA-FOOTER -->
+    <!-- 4-COLUMN MEGA-FOOTER -->
     <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-section">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-xl grid grid-cols-2 md:grid-cols-4 gap-gutter-xl">
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-2 mb-1">
-            <img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-7 h-7 rounded">
-            <span class="font-title text-title-md text-light-on-surface">Company</span>
+            <img src="/assets/arvix-logo.svg" alt="ARVIX" class="w-7 h-7 rounded">
+            <span class="font-title text-title-md text-light-on-surface">ARVIX Consultancy</span>
           </div>
-          <a href="#about" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">About Hisaab &amp; Build</a>
+          <a href="#about" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">About ARVIX</a>
           <a href="#promise" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Our SLA &amp; Promise</a>
-          <a href="../portfolio/UserPortfolioPage.html" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Case Studies &amp; Team</a>
+          <a href="../portfolio/UserPortfolioPage.html" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Practice Leads &amp; Case Studies</a>
           <a href="#faq" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Terms, Privacy &amp; FAQs</a>
         </div>
 
         <div class="flex flex-col gap-2">
           <h3 class="font-title text-title-md text-light-on-surface mb-1">For Clients</h3>
-          <a href="../explore/ExploreServicesPage.html" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Explore All 12 Services</a>
+          <a href="../explore/ExploreServicesPage.html" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Explore All 24 Services</a>
           <button type="button" data-bundle-open class="text-left text-body-sm text-light-on-surface-variant hover:text-light-primary">Multi-Service Bundles (Save 10%)</button>
           <a href="../orders/OrderTrackingPage.html" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Track Order &amp; Invoices</a>
           <a href="/portal" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Client Portal (OTP Login)</a>
         </div>
 
         <div class="flex flex-col gap-2">
-          <h3 class="font-title text-title-md text-light-on-surface mb-1">For Specialists &amp; Vendors</h3>
-          <a href="/join-us" class="text-body-sm text-light-primary font-medium hover:underline">Register as a Specialist</a>
-          <a href="/join-us?type=supplier" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Partner as Material Supplier</a>
-          <a href="/admin" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Advisor Admin Workspace</a>
+          <h3 class="font-title text-title-md text-light-on-surface mb-1">For Consultants &amp; Partners</h3>
+          <a href="/join-us" class="text-body-sm text-light-primary font-medium hover:underline">Register as a Consultant</a>
+          <a href="/join-us?type=vendor" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">Partner in Procurement Network</a>
+          <a href="/admin" class="text-body-sm text-light-on-surface-variant hover:text-light-primary">ARVIX Admin Workspace</a>
         </div>
 
         <div class="flex flex-col gap-2">
@@ -378,8 +376,8 @@
 
       <div class="border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-label-sm text-light-on-surface-variant">
-          <span>© 2026 Hisaab &amp; Build Advisory Pvt. Ltd. All rights reserved.</span>
-          <span class="font-mono">GSTIN: 27AABCV4821K1Z9 • MSME Udyam Registered</span>
+          <span>© 2026 ARVIX Business &amp; Professional Consultancy. All rights reserved.</span>
+          <span class="font-mono">GSTIN: 27AABCA4821K1Z9 • MSME Udyam Registered</span>
         </div>
       </div>
     </footer>
@@ -393,27 +391,27 @@
         <button type="button" id="close-estimator-btn" class="text-light-on-surface-variant"><span class="material-symbols-outlined">close</span></button>
       </div>
       <div class="flex flex-col gap-3">
-        <label class="flex flex-col gap-1 text-label-sm">Select Service Need
+        <label class="flex flex-col gap-1 text-label-sm">Select Service Package
           <select id="est-type" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-body-md">
-            <option value="itr-salaried">ITR-1/2 (Salary + AIS/ESOP) — ₹1,499</option>
-            <option value="itr-biz">ITR-3/4 (Business / 44ADA) — ₹2,499</option>
-            <option value="gst-monthly">GST Monthly Return + 2B Match — ₹1,999/mo</option>
-            <option value="design-pack">Brand Identity + Packaging Kit — ₹15,000</option>
-            <option value="steel-lot">Bulk TMT / Steel Sourcing (per 10 MT) — ₹24,500</option>
-            <option value="boq-site">Project BOQ + Site QA Audit — ₹12,500</option>
+            <option value="accounts-gst">Accounts &amp; Monthly GST Retainer — ₹3,999/mo</option>
+            <option value="hr-hiring">HR End-to-End Talent Hiring Pack — ₹8,500</option>
+            <option value="procurement-rfq">Purchase Vendor RFQ &amp; Rate Audit — ₹5,500</option>
+            <option value="admin-ops">Administration &amp; Daily Ops Retainer — ₹9,500/mo</option>
+            <option value="branding-kit">Complete Brand Identity &amp; Collateral — ₹12,500</option>
+            <option value="process-consult">Business Process &amp; KPI Consultancy — ₹16,500</option>
           </select>
         </label>
         <label class="flex flex-col gap-1 text-label-sm">Apply Promo / Bundle Tier
           <select id="est-discount" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-body-md">
             <option value="0">Standard Single Service (0% off)</option>
             <option value="0.05">2-Service Bundle (5% off)</option>
-            <option value="0.10">First Order WELCOME10 (10% off)</option>
+            <option value="0.10">First Order ARVIX10 (10% off)</option>
             <option value="0.15">Cross-Pillar BUNDLE15 (15% off)</option>
           </select>
         </label>
         <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex items-center justify-between">
           <span class="font-label text-label-sm">Estimated Total (incl. 18% GST)</span>
-          <span id="est-output" class="font-headline text-title-lg text-light-primary font-mono">₹1,769</span>
+          <span id="est-output" class="font-headline text-title-lg text-light-primary font-mono">₹4,719</span>
         </div>
       </div>
     </div>
@@ -532,6 +530,18 @@
         });
       }
 
+      function populateContactServices() {
+        var sel = document.getElementById('contact-service');
+        if (!sel || !catalog.services || !catalog.services.length) return;
+        sel.innerHTML = catalog.services.map(function (svc) {
+          return '<optgroup label="' + App.escapeHtml(svc.title) + '">' +
+            (svc.subservices || []).map(function (sub) {
+              return '<option value="' + App.escapeHtml(sub.contactOption) + '">' + App.escapeHtml(sub.key) + ' (' + App.escapeHtml(sub.priceLabel) + ')</option>';
+            }).join('') +
+          '</optgroup>';
+        }).join('');
+      }
+
       function renderServices() {
         var mainGrid = document.getElementById('services-main-grid');
         var subPanels = document.getElementById('services-subpanels');
@@ -553,14 +563,18 @@
         });
 
         var pillarTopBorders = {
-          'digital-marketing': 'border-t-4 border-t-[#9A3412]',
-          'tax-gst-accounting': 'border-t-4 border-t-[#1F5E4B]',
-          'material-trading': 'border-t-4 border-t-[#0B556E]',
-          'project-engineering': 'border-t-4 border-t-[#D97706]'
+          'digital-marketing': 'border-t-4 border-t-[#0B2545]',
+          'hr-recruitment': 'border-t-4 border-t-[#0369A1]',
+          'accounts-documentation': 'border-t-4 border-t-[#15803D]',
+          'purchase-procurement': 'border-t-4 border-t-[#C68B2C]',
+          'admin-operations': 'border-t-4 border-t-[#0B2545]',
+          'client-vendor-mgmt': 'border-t-4 border-t-[#0369A1]',
+          'business-consultancy': 'border-t-4 border-t-[#15803D]',
+          'branding-creative': 'border-t-4 border-t-[#C68B2C]'
         };
 
         mainGrid.innerHTML = visibleServices.map(function (svc) {
-          var accentBorder = pillarTopBorders[svc.key] || 'border-t-4 border-t-[#9A3412]';
+          var accentBorder = pillarTopBorders[svc.key] || 'border-t-4 border-t-[#0B2545]';
           return '<div data-service-card="' + svc.key + '" class="vl-card-hover ' + accentBorder + ' bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">' +
             '<button type="button" data-select-main="' + svc.key + '" class="flex flex-col items-center gap-2 text-center">' +
               '<div class="w-full h-24 bg-light-surface-container-lowest border border-light-outline-variant rounded-md flex items-center justify-center p-2">' +
@@ -612,7 +626,7 @@
           b.addEventListener('click', function () {
             var svc = catalog.services.find(function (x) { return x.key === b.getAttribute('data-select-main'); });
             if (svc && svc.subservices && svc.subservices[0]) selectSubservice(svc, svc.subservices[0]);
-            setExpandedPanel(svc.key);
+            if (svc) setExpandedPanel(svc.key);
           });
         });
 
@@ -699,6 +713,7 @@
       App.getCatalog().then(function (data) {
         catalog = data;
         updateHubUI(App.getLocation());
+        populateContactServices();
         renderSpotlights();
         renderPromisesAndFaqs();
         renderServices();
@@ -761,9 +776,9 @@
 
       /* Instant Estimator Modal */
       var estModal = document.getElementById('estimator-modal');
-      var estPrices = { 'itr-salaried': 1499, 'itr-biz': 2499, 'gst-monthly': 1999, 'design-pack': 15000, 'steel-lot': 24500, 'boq-site': 12500 };
+      var estPrices = { 'accounts-gst': 3999, 'hr-hiring': 8500, 'procurement-rfq': 5500, 'admin-ops': 9500, 'branding-kit': 12500, 'process-consult': 16500 };
       function calcEst() {
-        var base = estPrices[document.getElementById('est-type').value] || 1499;
+        var base = estPrices[document.getElementById('est-type').value] || 3999;
         var disc = Number(document.getElementById('est-discount').value || 0);
         var taxable = Math.round(base * (1 - disc));
         document.getElementById('est-output').textContent = App.formatINR(Math.round(taxable * 1.18));

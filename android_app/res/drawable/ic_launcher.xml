@@ -5,23 +5,19 @@
     android:viewportWidth="48"
     android:viewportHeight="48">
     <path
-        android:fillColor="#1F1815"
+        android:fillColor="#0B2545"
         android:pathData="M11.25,0.75 H36.75 A10.5,10.5 0 0 1 47.25,11.25 V36.75 A10.5,10.5 0 0 1 36.75,47.25 H11.25 A10.5,10.5 0 0 1 0.75,36.75 V11.25 A10.5,10.5 0 0 1 11.25,0.75 Z"
-        android:strokeColor="#4D3E37"
+        android:strokeColor="#C68B2C"
         android:strokeWidth="1.5" />
+    <!-- ARVIX 'A' Left & Peak Pillar -->
     <path
-        android:pathData="M12,12 V36 M12,24 H23 V36"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="4.2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,10 L12,37 H17.5 L24,22 L27,28.5 H32.2 L24,10 Z" />
+    <!-- ARVIX Gold Swoosh & Growth Arrow -->
     <path
-        android:pathData="M27,12 V36 H33.5 C36.5,36 38.5,34 38.5,31 C38.5,28.4 36.8,26.8 34.5,26.3 C36.3,25.7 37.5,24.2 37.5,22 C37.5,19.2 35.5,17.5 32.5,17.5 H27"
-        android:strokeColor="#FB923C"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:fillColor="#E0A83E"
+        android:pathData="M29,29.5 L33,37 H38 L32.2,26 Z" />
     <path
-        android:fillColor="#6EE7B7"
-        android:pathData="M35,9 A2.5,2.5 0 1 0 35,14 A2.5,2.5 0 1 0 35,9 Z" />
+        android:fillColor="#C68B2C"
+        android:pathData="M12.5,31.5 C19.5,29 27.5,24 34.5,15 L36.5,16.5 L37.8,10.5 L31.8,11.8 L33.4,13.1 C26.5,21.5 18.8,26.8 11.8,28.8 Z" />
 </vector>

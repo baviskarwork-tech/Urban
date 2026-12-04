@@ -18,7 +18,7 @@ $DexDir = Join-Path $BuildDir 'dex'
 $DistDir = Join-Path $RepoRoot 'dist'
 $UnalignedApk = Join-Path $BuildDir 'app-unaligned.apk'
 $AlignedApk = Join-Path $BuildDir 'app-aligned.apk'
-$FinalApk = Join-Path $DistDir 'HisaabAndBuild.apk'
+$FinalApk = Join-Path $DistDir 'ARVIX-Consultancy.apk'
 $Keystore = Join-Path $BuildDir 'debug.keystore'
 
 if (Test-Path $BuildDir) { Remove-Item $BuildDir -Recurse -Force }
@@ -34,6 +34,7 @@ Copy-Item (Join-Path $RepoRoot 'data\catalog.json') (Join-Path $AssetsWww 'data\
 $HtmlFolders = @(
   'dashboard_page', 'dashboard_mobile',
   'explore_services', 'explore_services_mobile',
+  'service_detail_dynamic', 'service_detail_mobile_dynamic',
   'graphic_design_service_detail', 'graphic_design_detail_mobile',
   'itr_gst_return_service_detail', 'itr_gst_return_detail_mobile',
   'material_trading_service_detail', 'material_trading_detail_mobile',
@@ -43,7 +44,10 @@ $HtmlFolders = @(
   'admin_portal', 'client_portal', 'partner_onboarding'
 )
 foreach ($folder in $HtmlFolders) {
-  Copy-Item (Join-Path $RepoRoot $folder) (Join-Path $AssetsWww $folder) -Recurse
+  $srcPath = Join-Path $RepoRoot $folder
+  if (Test-Path $srcPath) {
+    Copy-Item $srcPath (Join-Path $AssetsWww $folder) -Recurse
+  }
 }
 
 # 2. Compile Android resources
@@ -78,7 +82,7 @@ if ($LASTEXITCODE -ne 0) { throw 'jar update failed' }
 if ($LASTEXITCODE -ne 0) { throw 'zipalign failed' }
 
 # 8. Generate debug keystore and sign APK (v2/v3)
-& "$JdkHome\bin\keytool.exe" -genkeypair -v -keystore $Keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Hisaab and Build,O=Hisaab and Build,C=IN" | Out-Null
+& "$JdkHome\bin\keytool.exe" -genkeypair -v -keystore $Keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ARVIX Consultancy,O=ARVIX,C=IN" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'keytool failed' }
 
 & "$BuildTools\apksigner.bat" sign --ks $Keystore --ks-pass pass:android --key-pass pass:android --out $FinalApk $AlignedApk

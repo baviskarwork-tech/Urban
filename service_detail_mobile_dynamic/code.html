@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Booking Mobile — ARVIX Consultancy</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#0B2545', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#13315C',
+            'light-secondary': '#15803D', 'light-secondary-container': '#DCFCE7', 'light-on-secondary-container': '#14532D',
+            'light-error': '#BA1A1A', 'light-error-container': '#FFDAD6', 'light-on-error-container': '#93000A',
+            'light-surface': '#F8FAFC', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F1F5F9',
+            'light-on-surface': '#0F172A', 'light-on-surface-variant': '#475569', 'light-outline-variant': '#CBD5E1',
+          },
+          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px' },
+          fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'label': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
+          fontSize: { 'title-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }], 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '22px' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/verve-theme.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-md mx-auto min-h-screen flex flex-col pb-24">
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="/explore-mobile/ExploreServicesMobile.html" class="p-1.5 rounded text-light-on-surface" aria-label="Back"><span class="material-symbols-outlined">arrow_back</span></a>
+        <span id="mobile-svc-header" class="font-title text-title-md truncate">ARVIX Booking</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-theme-toggle class="p-1.5 rounded border border-light-outline-variant"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
+        <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-label-sm">
+          <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+          <span data-bundle-count class="hidden px-1 rounded-full bg-light-primary text-light-on-primary text-[10px] font-mono">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-4 flex flex-col gap-4">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center gap-3">
+        <img id="hero-img" src="/assets/arvix-logo.svg" alt="ARVIX" class="w-16 h-16 rounded bg-light-surface-container-low border border-light-outline-variant object-contain p-1 shrink-0">
+        <div>
+          <h1 id="detail-heading" class="font-headline text-title-lg text-light-on-surface">Loading…</h1>
+          <p id="hero-badge" class="font-body text-body-sm text-light-on-surface-variant"></p>
+        </div>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+        <h2 class="font-title text-title-md">Select Sub-Service Package</h2>
+        <div id="tier-list" class="flex flex-col gap-2"></div>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md">Booking Summary</h2>
+          <button type="button" id="detail-add-bundle" class="px-2.5 py-1 rounded border border-light-primary text-light-primary font-label text-label-sm">+ Bundle</button>
+        </div>
+        <dl class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-1.5 text-body-sm">
+          <div class="flex justify-between"><dt>Package</dt><dd id="summary-tier" class="font-medium text-right">—</dd></div>
+          <div class="flex justify-between"><dt>SLA</dt><dd id="summary-sla" class="font-mono">48 hrs</dd></div>
+          <div class="flex justify-between"><dt>Subtotal</dt><dd id="summary-price" class="font-mono">₹0</dd></div>
+          <div id="summary-discount-row" class="hidden justify-between text-light-secondary"><dt>Promo</dt><dd id="summary-discount" class="font-mono">-₹0</dd></div>
+          <div class="flex justify-between"><dt>GST (18%)</dt><dd id="summary-gst" class="font-mono">₹0</dd></div>
+          <div class="flex justify-between pt-1 border-t border-light-outline-variant font-title text-title-md text-light-primary"><dt>Total</dt><dd id="summary-total" class="font-mono">₹0</dd></div>
+        </dl>
+        <div class="flex gap-2">
+          <input id="detail-coupon-input" type="text" placeholder="Coupon (ARVIX10, ACCOUNTS500)" class="flex-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-body-sm uppercase">
+          <button type="button" id="detail-coupon-apply" class="px-3 py-2 rounded border border-light-primary text-light-primary font-label text-label-sm">Apply</button>
+        </div>
+        <span id="detail-coupon-msg" class="text-label-sm text-light-on-surface-variant"></span>
+
+        <form id="detail-booking-form" class="flex flex-col gap-3" novalidate>
+          <select id="detail-specialist-select" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm"></select>
+          <input type="email" required placeholder="Work email (aarav@company.in)" class="w-full px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md">
+          <textarea rows="2" placeholder="Project scope, timelines or requirements..." class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md"></textarea>
+          <div id="detail-status" class="hidden"></div>
+          <button type="submit" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Confirm Consultancy Request</button>
+        </form>
+      </section>
+    </main>
+
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="/dashboard-mobile/DashboardMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">home</span><span class="text-label-sm">Home</span></a>
+      <a href="/explore-mobile/ExploreServicesMobile.html" class="flex flex-col items-center py-1 text-light-primary"><span class="material-symbols-outlined">grid_view</span><span class="text-label-sm">Explore</span></a>
+      <a href="/orders-mobile/OrderTrackingMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">receipt_long</span><span class="text-label-sm">Orders</span></a>
+      <a href="/portfolio-mobile/UserPortfolioMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">person</span><span class="text-label-sm">Portfolio</span></a>
+    </nav>
+  </div>
+  <script src="/assets/verve-app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var App = window.VerveApp;
+      var legacyMap = {
+        'graphicdesigndetailmobile.html': 'branding-creative',
+        'itrgstreturndetailmobile.html': 'accounts-documentation',
+        'accountingtaxdetailmobile.html': 'accounts-documentation',
+        'materialtradingdetailmobile.html': 'purchase-procurement',
+        'projectengineeringdetailmobile.html': 'admin-operations'
+      };
+      var tail = window.location.pathname.split('/').pop().toLowerCase();
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get('service') || legacyMap[tail] || (tail && tail !== 'code.html' ? tail : 'digital-marketing');
+
+      App.getCatalog().then(function (cat) {
+        var services = cat.services || [];
+        var svc = services.find(function (s) { return s.key === slug; }) || services[0];
+        if (!svc) return;
+
+        document.title = svc.title + ' — ARVIX Mobile';
+        document.getElementById('mobile-svc-header').textContent = svc.shortTitle || svc.title;
+        document.getElementById('hero-img').src = svc.image;
+        document.getElementById('detail-heading').textContent = svc.title;
+        document.getElementById('hero-badge').textContent = svc.priceLabel + ' • ' + svc.badge + ' SLA';
+
+        var tierList = document.getElementById('tier-list');
+        tierList.innerHTML = (svc.subservices || []).map(function (sub, idx) {
+          return '<button type="button" data-tier-btn data-sub-id="' + sub.id + '" data-tier-name="' + App.escapeHtml(sub.key) + '" data-tier-price="' + App.formatINR(sub.price) + '" data-tier-sla="' + App.escapeHtml(sub.sla) + '" class="text-left p-3 rounded ' + (idx === 0 ? 'border-2 border-light-primary bg-light-surface-container-low' : 'border border-light-outline-variant bg-light-surface-container-lowest') + ' flex items-center justify-between gap-2">' +
+            '<div><div class="font-title text-body-md">' + App.escapeHtml(sub.key) + '</div><div class="text-body-sm text-light-on-surface-variant">' + App.escapeHtml(sub.sla) + '</div></div>' +
+            '<span class="font-mono text-mono-md text-light-primary shrink-0">' + App.escapeHtml(sub.priceLabel) + '</span>' +
+          '</button>';
+        }).join('');
+
+        var firstSub = svc.subservices && svc.subservices[0];
+        if (firstSub) {
+          document.getElementById('summary-tier').textContent = firstSub.key;
+          document.getElementById('summary-sla').textContent = firstSub.sla;
+          document.getElementById('summary-price').textContent = App.formatINR(firstSub.price);
+        }
+
+        App.initDetailPage({
+          serviceName: svc.title,
+          pillar: svc.key,
+          defaultSubId: firstSub ? firstSub.id : '',
+          accent: 'primary'
+        });
+      });
+    });
+  </script>
+</body></html>

@@ -1,14 +1,14 @@
 {
-  "name": "Hisaab & Build",
-  "short_name": "Hisaab & Build",
-  "description": "Tax, GST & Accounting, Digital Marketing, Material Trading & Supply, and Project Engineering.",
+  "name": "ARVIX Business & Professional Consultancy",
+  "short_name": "ARVIX",
+  "description": "Business Solutions. Professional Growth. Digital Marketing, HR, Accounts, Procurement, Operations, Vendor Management, Consultancy & Branding.",
   "start_url": "/dashboard/DashboardPage.html",
   "display": "standalone",
-  "background_color": "#FCF8F5",
-  "theme_color": "#9A3412",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B2545",
   "icons": [
     {
-      "src": "/assets/hisaab-build-logo.svg",
+      "src": "/assets/arvix-logo.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

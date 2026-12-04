@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-label="Business Process and Management Consultancy icon">
+  <rect width="96" height="96" rx="18" fill="#E0F2FE"/>
+  <rect x="24" y="54" width="10" height="16" rx="2" fill="#0369A1"/>
+  <rect x="42" y="44" width="10" height="26" rx="2" fill="#0B2545"/>
+  <rect x="60" y="34" width="10" height="36" rx="2" fill="#C68B2C"/>
+  <path d="M22 44L44 28L54 33L74 18M74 18H63M74 18V28" stroke="#0B2545" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

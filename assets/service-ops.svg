@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-label="Administration and Business Operations icon">
+  <rect width="96" height="96" rx="18" fill="#EEF2FF"/>
+  <circle cx="48" cy="48" r="18" stroke="#0B2545" stroke-width="4" fill="#FFFFFF"/>
+  <circle cx="48" cy="48" r="7" fill="#C68B2C"/>
+  <path d="M48 22V28M48 68V74M22 48H28M68 48H74M29.6 29.6L33.8 33.8M62.2 62.2L66.4 66.4M66.4 29.6L62.2 33.8M33.8 62.2L29.6 66.4" stroke="#0B2545" stroke-width="4" stroke-linecap="round"/>
+</svg>

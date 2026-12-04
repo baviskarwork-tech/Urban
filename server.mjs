@@ -25,6 +25,19 @@ const screens = {
   'admin.html': 'admin_portal', 'joinus.html': 'partner_onboarding', 'portal.html': 'client_portal',
 };
 
+const LEGACY_DETAIL_SLUG = {
+  'graphicdesigndetail.html': 'branding-creative',
+  'graphicdesigndetailmobile.html': 'branding-creative',
+  'itrgstreturndetail.html': 'accounts-documentation',
+  'itrgstreturndetailmobile.html': 'accounts-documentation',
+  'accountingtaxdetail.html': 'accounts-documentation',
+  'accountingtaxdetailmobile.html': 'accounts-documentation',
+  'materialtradingdetail.html': 'purchase-procurement',
+  'materialtradingdetailmobile.html': 'purchase-procurement',
+  'projectengineeringdetail.html': 'admin-operations',
+  'projectengineeringdetailmobile.html': 'admin-operations',
+};
+
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -35,9 +48,11 @@ const mime = {
 };
 
 const COUPONS = {
+  ARVIX10: { type: 'percent', value: 10, maxDiscount: 2000, minSubtotal: 1000, pillars: null, minItems: 1, firstTimeOnly: true, label: '10% off first booking (up to ₹2,000)' },
   WELCOME10: { type: 'percent', value: 10, maxDiscount: 2000, minSubtotal: 1000, pillars: null, minItems: 1, firstTimeOnly: true, label: '10% off first booking (up to ₹2,000)' },
   BUNDLE15: { type: 'percent', value: 15, maxDiscount: 4500, minSubtotal: 10000, pillars: null, minItems: 2, label: '15% off multi-service bundles above ₹10,000' },
-  GSTPRO500: { type: 'flat', value: 500, maxDiscount: 500, minSubtotal: 1499, pillars: ['tax-gst-accounting'], minItems: 1, label: 'Flat ₹500 off Tax, GST & Accounting' },
+  ACCOUNTS500: { type: 'flat', value: 500, maxDiscount: 500, minSubtotal: 1499, pillars: ['accounts-documentation', 'hr-recruitment'], minItems: 1, label: 'Flat ₹500 off Accounts & HR compliance' },
+  GSTPRO500: { type: 'flat', value: 500, maxDiscount: 500, minSubtotal: 1499, pillars: ['accounts-documentation', 'hr-recruitment'], minItems: 1, label: 'Flat ₹500 off Accounts & GST plans' },
   KISHOR5: { type: 'percent', value: 5, maxDiscount: 1500, minSubtotal: 1000, pillars: null, minItems: 1, label: '5% referral off via Kishor Gaikwad' },
   HARSHAD5: { type: 'percent', value: 5, maxDiscount: 1500, minSubtotal: 1000, pillars: null, minItems: 1, label: '5% referral off via Harshad Borse' },
   SAGAR5: { type: 'percent', value: 5, maxDiscount: 1500, minSubtotal: 1000, pillars: null, minItems: 1, label: '5% referral off via Sagar Baviskar' },
@@ -48,7 +63,7 @@ const COUPONS = {
   AMIT5: { type: 'percent', value: 5, maxDiscount: 1500, minSubtotal: 1000, pillars: null, minItems: 1, label: '5% referral off via Amit Chalke' },
 };
 
-const STAGE_LABELS = ['Request Logged', 'Assets & Docs Check', 'In Progress / Review', 'Final Delivery'];
+const STAGE_LABELS = ['Request Logged', 'Docs & Scope Verified', 'In Progress / Review', 'Final Delivery'];
 const otpStore = new Map();
 const sessionStore = new Map();
 
@@ -89,23 +104,23 @@ async function loadOrders() {
   try {
     const raw = await readFile(ordersFile, 'utf8');
     const list = JSON.parse(raw);
-    return list.map((o) => (o.id === 'req_demo_0418' ? { ...o, orderNumber: 'HB-2026-0418' } : o));
+    return list.map((o) => (o.id === 'req_demo_0418' ? { ...o, orderNumber: 'ARV-2026-0418' } : o));
   } catch {
     const seeded = [{
       id: 'req_demo_0418',
-      orderNumber: 'HB-2026-0418',
+      orderNumber: 'ARV-2026-0418',
       type: 'booking',
       email: 'aarav@northstarstudio.in',
       name: 'Aarav Mehta',
       phone: '+91 98204 51290',
       location: 'pune',
-      service: 'Digital Marketing — Graphic Design & Packaging',
-      tier: 'Campaign Creative Pack',
+      service: 'Branding & Creative Services',
+      tier: 'Graphic Design & Print Collateral',
       specialist: 'Kishor Gaikwad',
       specialistId: 'kishor-gaikwad',
       notes: '8 launch social creatives + D2C mono-carton packaging dieline.',
       checklist: ['Brand logo in SVG or PNG', 'Primary campaign copy & offer CTA'],
-      items: [{ id: 'graphic-design', title: 'Campaign Creative Pack', service: 'Digital Marketing', pillar: 'digital-marketing', specialist: 'Kishor Gaikwad', price: 6500, sla: '3 days' }],
+      items: [{ id: 'graphic-design', title: 'Graphic Design & Print Collateral', service: 'Branding & Creative Services', pillar: 'branding-creative', specialist: 'Kishor Gaikwad', price: 6500, sla: '3 days' }],
       subtotal: 6500,
       bundleDiscount: 0,
       couponCode: '',
@@ -114,7 +129,7 @@ async function loadOrders() {
       gstAmount: 1170,
       totalPayable: 7670,
       stageIndex: 2,
-      statusLabel: 'Assets & Docs Check',
+      statusLabel: 'Docs & Scope Verified',
       paymentStatus: 'pending',
       receiptNumber: '',
       files: [{ name: 'northstar-logo-pack.svg', size: 18420, uploadedAt: '2026-12-03T10:00:00.000Z', demo: true }],
@@ -159,7 +174,7 @@ function validateAndPrice({ items, subtotal, couponCode, email, existingOrders }
     } else if (rule.minItems > 1 && cleanItems.length < rule.minItems) {
       couponError = `Coupon "${rawCode}" applies to bundles with at least ${rule.minItems} services.`;
     } else if (rule.pillars && cleanItems.length > 0 && !cleanItems.some((it) => rule.pillars.includes(it.pillar))) {
-      couponError = `Coupon "${rawCode}" applies only to Tax, GST & Accounting services.`;
+      couponError = `Coupon "${rawCode}" applies only to Accounts & HR Compliance plans.`;
     } else if (rule.firstTimeOnly && email && (existingOrders || []).some((o) => o.email.toLowerCase() === email.toLowerCase() && o.couponCode === rawCode)) {
       couponError = `Coupon "${rawCode}" has already been used by ${email}.`;
     } else {
@@ -186,7 +201,7 @@ const server = createServer(async (req, res) => {
 
   try {
     if (p === '/api/health' && req.method === 'GET') {
-      return send(res, 200, { status: 'ok', service: 'hisaab-build-local-api' });
+      return send(res, 200, { status: 'ok', service: 'arvix-consultancy-api' });
     }
 
     if (p === '/api/catalog' && req.method === 'GET') {
@@ -214,9 +229,9 @@ const server = createServer(async (req, res) => {
       const identifier = String(body.email || body.identifier || '').trim().toLowerCase();
       if (!identifier || identifier.length < 4) return send(res, 400, { error: 'Enter a valid email or mobile number.' });
       const catalog = await loadCatalog();
-      const matchedSpecialist = (catalog.specialists || []).find((s) => `${s.firstName.toLowerCase()}@hisaabandbuild.in` === identifier || `${s.firstName.toLowerCase()}@verveandledger.in` === identifier || s.id === identifier);
+      const matchedSpecialist = (catalog.specialists || []).find((s) => `${s.firstName.toLowerCase()}@arvixconsultancy.in` === identifier || s.id === identifier);
       const code = String(Math.floor(100000 + Math.random() * 900000));
-      otpStore.set(identifier, { code, role: matchedSpecialist || identifier === 'admin@hisaabandbuild.in' || identifier === 'admin@verveandledger.in' ? 'admin' : 'client', specialistName: matchedSpecialist ? matchedSpecialist.name : '', expiresAt: Date.now() + 10 * 60_000 });
+      otpStore.set(identifier, { code, role: matchedSpecialist || identifier === 'admin@arvixconsultancy.in' ? 'admin' : 'client', specialistName: matchedSpecialist ? matchedSpecialist.name : '', expiresAt: Date.now() + 10 * 60_000 });
       return send(res, 200, { ok: true, identifier, devOtp: code, message: 'Verification code generated (local dev OTP shown below).' });
     }
 
@@ -228,7 +243,7 @@ const server = createServer(async (req, res) => {
       let role = 'client';
       let specialistName = '';
 
-      if (adminPasskey && (adminPasskey === 'HB-ADMIN-2026' || adminPasskey === 'VL-ADMIN-2026')) {
+      if (adminPasskey && ['ARVIX-ADMIN-2026', 'HB-ADMIN-2026', 'VL-ADMIN-2026'].includes(adminPasskey)) {
         role = 'admin';
       } else {
         const entry = otpStore.get(identifier);
@@ -241,7 +256,7 @@ const server = createServer(async (req, res) => {
       }
 
       const token = randomBytes(24).toString('hex');
-      const session = { token, email: identifier || 'admin@hisaabandbuild.in', role, specialistName, createdAt: new Date().toISOString() };
+      const session = { token, email: identifier || 'admin@arvixconsultancy.in', role, specialistName, createdAt: new Date().toISOString() };
       sessionStore.set(token, session);
       return send(res, 200, { ok: true, ...session });
     }
@@ -274,7 +289,6 @@ const server = createServer(async (req, res) => {
         city: String(body.city || 'Pune').trim().slice(0, 80),
         gstin: String(body.gstin || '').trim().slice(0, 30),
         experience: String(body.experience || '').trim().slice(0, 200),
-        portfolioUrl: String(body.portfolioUrl || '').trim().slice(0, 300),
         createdAt: new Date().toISOString(),
       };
       await mkdir(dataDir, { recursive: true });
@@ -324,7 +338,7 @@ const server = createServer(async (req, res) => {
           const matched = it.id ? subLookup.get(it.id) : null;
           return {
             id: it.id || 'custom',
-            title: String(it.title || matched?.key || body.tier || body.service || 'Advisory Service').slice(0, 120),
+            title: String(it.title || matched?.key || body.tier || body.service || 'Consultancy Service').slice(0, 120),
             service: String(it.service || matched?.serviceTitle || body.service || '').slice(0, 120),
             pillar: it.pillar || matched?.parent || '',
             specialist: String(it.specialist || body.specialist || 'Any Available Specialist').slice(0, 120),
@@ -363,7 +377,7 @@ const server = createServer(async (req, res) => {
       const seq = String(orders.length + 419).padStart(4, '0');
       const record = {
         id: `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
-        orderNumber: `HB-2026-${seq}`,
+        orderNumber: `ARV-2026-${seq}`,
         type,
         email,
         name: typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '',
@@ -371,7 +385,7 @@ const server = createServer(async (req, res) => {
         location: typeof body.location === 'string' ? body.location.trim().slice(0, 80) : 'pune',
         service: typeof body.service === 'string' ? body.service.trim().slice(0, 160) : (normalizedItems.map((i) => i.title).join(' + ') || 'General Inquiry'),
         tier: typeof body.tier === 'string' ? body.tier.trim().slice(0, 140) : (normalizedItems[0]?.title || ''),
-        specialist: typeof body.specialist === 'string' && body.specialist.trim() ? body.specialist.trim().slice(0, 120) : (normalizedItems[0]?.specialist || 'Rohan Kulkarni (Practice Concierge)'),
+        specialist: typeof body.specialist === 'string' && body.specialist.trim() ? body.specialist.trim().slice(0, 120) : (normalizedItems[0]?.specialist || 'Rohan Kulkarni (Managing Desk)'),
         specialistId: typeof body.specialistId === 'string' ? body.specialistId.trim().slice(0, 80) : '',
         preferredSlot: typeof body.preferredSlot === 'string' ? body.preferredSlot.trim().slice(0, 80) : '',
         notes: typeof body.notes === 'string' ? body.notes.trim().slice(0, 2000) : '',
@@ -401,7 +415,7 @@ const server = createServer(async (req, res) => {
     const reqMatch = p.match(/^\/api\/requests\/([^/]+)$/);
     if (reqMatch && req.method === 'GET') {
       const rawLookup = decodeURIComponent(reqMatch[1]).toLowerCase();
-      const lookup = rawLookup === 'vl-2026-0418' || rawLookup === 'hb-2026-0418' ? 'req_demo_0418' : rawLookup;
+      const lookup = ['arv-2026-0418', 'hb-2026-0418', 'vl-2026-0418'].includes(rawLookup) ? 'req_demo_0418' : rawLookup;
       const orders = await loadOrders();
       const found = orders.find((o) => o.id.toLowerCase() === lookup || (o.orderNumber || '').toLowerCase() === lookup);
       if (!found) return send(res, 404, { error: 'Order not found.' });
@@ -490,6 +504,19 @@ const server = createServer(async (req, res) => {
     if (requested === '/join-us') requested = '/partner_onboarding/code.html';
     if (requested === '/portal') requested = '/client_portal/code.html';
 
+    // Dynamic 8-Service Detail Routes (Desktop & Mobile)
+    if (requested.startsWith('/service-detail-mobile/')) {
+      const last = requested.split('/').pop().toLowerCase();
+      if (!last.endsWith('.html') || LEGACY_DETAIL_SLUG[last]) {
+        requested = '/service_detail_mobile_dynamic/code.html';
+      }
+    } else if (requested.startsWith('/service-detail/')) {
+      const last = requested.split('/').pop().toLowerCase();
+      if (!last.endsWith('.html') || LEGACY_DETAIL_SLUG[last]) {
+        requested = '/service_detail_dynamic/code.html';
+      }
+    }
+
     const alias = screens[requested.split('/').pop().toLowerCase()];
     if (alias) requested = `/${alias}/code.html`;
     if (requested === '/') requested = '/dashboard_page/code.html';
@@ -507,4 +534,4 @@ const server = createServer(async (req, res) => {
 });
 
 const port = Number(process.env.PORT || 4173);
-server.listen(port, '127.0.0.1', () => console.log(`Hisaab & Build local app: http://localhost:${port}`));
+server.listen(port, '127.0.0.1', () => console.log(`ARVIX local app: http://localhost:${port}`));

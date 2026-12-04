@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore Services — Hisaab &amp; Build</title>
+  <title>Explore All 8 Services — ARVIX Consultancy</title>
+  <link rel="manifest" href="/manifest.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -10,16 +11,16 @@
       theme: {
         extend: {
           colors: {
-            'light-primary': '#9A3412', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#7C2D12',
-            'light-secondary': '#1F5E4B', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#D1FAE5',
-            'light-tertiary': '#0B556E', 'light-on-tertiary-container': '#E0F2FE',
-            'light-surface': '#FCF8F5', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F9F1EC', 'light-surface-container': '#F4E6DF',
-            'light-on-surface': '#1F1815', 'light-on-surface-variant': '#5E4D47', 'light-outline-variant': '#E5D3CB',
+            'light-primary': '#0B2545', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#13315C',
+            'light-secondary': '#15803D', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#DCFCE7',
+            'light-tertiary': '#0369A1', 'light-on-tertiary-container': '#E0F2FE',
+            'light-surface': '#F8FAFC', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F1F5F9', 'light-surface-container': '#E2E8F0',
+            'light-on-surface': '#0F172A', 'light-on-surface-variant': '#475569', 'light-outline-variant': '#CBD5E1',
           },
           borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
           spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
           fontFamily: { 'display': ['"Outfit"', 'sans-serif'], 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'label': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
-          fontSize: { 'display-lg': ['44px', { lineHeight: '50px', fontWeight: '600' }], 'display-lg-mobile': ['32px', { lineHeight: '38px', fontWeight: '600' }], 'title-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }], 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '22px' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
+          fontSize: { 'display-lg': ['40px', { lineHeight: '46px', fontWeight: '600' }], 'display-lg-mobile': ['28px', { lineHeight: '34px', fontWeight: '600' }], 'title-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }], 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '22px' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
         },
       },
     };
@@ -31,26 +32,26 @@
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="../dashboard/DashboardPage.html#about" class="flex items-center gap-gutter-sm shrink-0">
-          <img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-9 h-9 rounded shrink-0">
-          <span class="font-title text-title-lg text-light-on-surface shrink-0">Hisaab <span class="text-light-primary">&amp;</span> Build</span>
+      <div class="max-w-6xl mx-auto px-page-margin py-3 flex items-center justify-between gap-3">
+        <a href="/dashboard/DashboardPage.html#about" class="flex items-center gap-2 shrink-0">
+          <img src="/assets/arvix-logo.svg" alt="ARVIX" class="w-9 h-9 rounded shrink-0">
+          <span class="font-title text-title-lg text-light-on-surface shrink-0">ARVIX <span class="text-[#C68B2C] text-label-sm font-label hidden sm:inline">Consultancy</span></span>
         </a>
-        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-lg">
-          <a href="../dashboard/DashboardPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">About</a>
+        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-4 lg:gap-5">
+          <a href="/dashboard/DashboardPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">About</a>
           <a href="#top" aria-current="page" class="font-label text-label-lg text-light-primary">Services</a>
-          <a href="../portfolio/UserPortfolioPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Portfolio</a>
-          <a href="../orders/OrderTrackingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Orders</a>
-          <a href="../dashboard/DashboardPage.html#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Contact</a>
+          <a href="/portfolio/UserPortfolioPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Portfolio</a>
+          <a href="/orders/OrderTrackingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Orders</a>
+          <a href="/dashboard/DashboardPage.html#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Contact</a>
         </nav>
-        <div class="flex items-center gap-gutter-sm shrink-0">
-          <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low" aria-label="Toggle dark mode"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
-          <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:border-light-primary">
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant text-light-on-surface"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
+          <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm">
             <span class="material-symbols-outlined text-title-md">shopping_bag</span>
-            <span class="hidden sm:inline">Bundle</span>
+            <span class="hidden lg:inline">Bundle</span>
             <span data-bundle-count class="hidden px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary text-[11px] font-mono">0</span>
           </button>
-          <button type="button" data-auth-open class="inline-flex items-center gap-1 px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface"><span data-auth-label>Sign In</span></button>
+          <button type="button" data-auth-open class="px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm"><span data-auth-label>Sign In</span></button>
         </div>
       </div>
     </header>
@@ -59,16 +60,16 @@
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div>
-            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Explore Services</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Compare all 12 sub-services across Digital Marketing, Tax/GST, Material Trading &amp; Project Engineering. Book singly or combine into a discounted bundle.</p>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Explore All 8 Services</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Browse all 24 ARVIX sub-services across Marketing, HR, Accounts, Procurement, Operations, Vendor Management, Consultancy &amp; Branding.</p>
           </div>
           <span id="results-count" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Loading catalog…</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
           <div class="md:col-span-6 relative flex items-center">
-            <span class="material-symbols-outlined absolute left-3 text-light-outline pointer-events-none">search</span>
-            <input id="explore-search" type="search" placeholder="Search Brand Identity, GST, BOQ, Steel, Packaging..." class="w-full pl-10 pr-3.5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant pointer-events-none">search</span>
+            <input id="explore-search" type="search" placeholder="Search HR, Payroll, GST, Procurement, SOP, Brand..." class="w-full pl-10 pr-3.5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-md">
           </div>
           <div class="md:col-span-3">
             <select data-location-select aria-label="Service hub" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
@@ -87,13 +88,7 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Pillar filters">
-          <button type="button" data-quick-filter="all" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All Services (12)</button>
-          <button type="button" data-quick-filter="digital-marketing" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">Digital Marketing</button>
-          <button type="button" data-quick-filter="tax-gst-accounting" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">Tax, GST &amp; Accounting</button>
-          <button type="button" data-quick-filter="material-trading" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">Material Trading &amp; Supply</button>
-          <button type="button" data-quick-filter="project-engineering" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">Project Engineering</button>
-        </div>
+        <div id="pillar-filter-row" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Service pillar filters"></div>
       </section>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
@@ -102,20 +97,17 @@
             <h2 class="font-title text-title-md text-light-on-surface">Filters</h2>
             <button id="reset-filters" type="button" class="font-label text-label-sm text-light-primary hover:underline">Reset</button>
           </div>
-
           <fieldset class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
             <legend class="font-label text-label-sm text-light-on-surface-variant mb-1">Turnaround SLA</legend>
             <label class="flex items-center gap-2 cursor-pointer text-body-sm"><input type="checkbox" data-filter-sla="24"> Within 24 hours</label>
             <label class="flex items-center gap-2 cursor-pointer text-body-sm"><input type="checkbox" data-filter-sla="48"> Within 48 hours</label>
             <label class="flex items-center gap-2 cursor-pointer text-body-sm"><input type="checkbox" data-filter-sla="72+"> 3–5 business days</label>
           </fieldset>
-
           <fieldset class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
             <legend class="font-label text-label-sm text-light-on-surface-variant mb-1">Engagement Model</legend>
             <label class="flex items-center gap-2 cursor-pointer text-body-sm"><input type="checkbox" data-filter-model="project"> One-Time Project</label>
-            <label class="flex items-center gap-2 cursor-pointer text-body-sm"><input type="checkbox" data-filter-model="retainer"> Monthly Retainer / Contract</label>
+            <label class="flex items-center gap-2 cursor-pointer text-body-sm"><input type="checkbox" data-filter-model="retainer"> Monthly Retainer</label>
           </fieldset>
-
           <fieldset class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
             <legend class="font-label text-label-sm text-light-on-surface-variant mb-1">Delivery Mode</legend>
             <label class="flex items-center gap-2 cursor-pointer text-body-sm"><input type="checkbox" data-filter-mode="remote"> Remote / Pan-India</label>
@@ -126,7 +118,7 @@
         <section class="lg:col-span-9 flex flex-col gap-gutter-lg">
           <div id="explore-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
           <div id="explore-empty" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center flex-col items-center gap-3">
-            <span class="material-symbols-outlined text-display-lg text-light-outline">search_off</span>
+            <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant">search_off</span>
             <h3 class="font-title text-title-lg">No matching services</h3>
             <button id="empty-reset" type="button" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Clear All Filters</button>
           </div>
@@ -135,13 +127,13 @@
     </main>
 
     <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 Hisaab &amp; Build • Pune | Nashik | Mumbai | Pan-India.</span>
-        <div class="flex items-center gap-gutter-lg text-body-sm">
-          <a href="../dashboard/DashboardPage.html#about" class="hover:text-light-primary">Dashboard</a>
-          <a href="../portfolio/UserPortfolioPage.html" class="hover:text-light-primary">Portfolio</a>
-          <a href="../orders/OrderTrackingPage.html" class="hover:text-light-primary">Orders</a>
-          <a href="/join-us" class="hover:text-light-primary">Partner With Us</a>
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm">
+        <span class="text-light-on-surface-variant">© 2026 ARVIX Business &amp; Professional Consultancy • Pune | Nashik | Mumbai | Pan-India.</span>
+        <div class="flex items-center gap-4">
+          <a href="/dashboard/DashboardPage.html#about" class="hover:text-light-primary">Dashboard</a>
+          <a href="/portfolio/UserPortfolioPage.html" class="hover:text-light-primary">Portfolio</a>
+          <a href="/orders/OrderTrackingPage.html" class="hover:text-light-primary">Orders</a>
+          <a href="/join-us" class="hover:text-light-primary">Partner With ARVIX</a>
         </div>
       </div>
     </footer>
@@ -150,12 +142,13 @@
   <script src="/assets/verve-app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      var App = window.VerveApp;
       var grid = document.getElementById('explore-grid');
       var countEl = document.getElementById('results-count');
       var emptyEl = document.getElementById('explore-empty');
       var searchInput = document.getElementById('explore-search');
       var sortSelect = document.getElementById('explore-sort');
-      var quickButtons = document.querySelectorAll('[data-quick-filter]');
+      var filterRow = document.getElementById('pillar-filter-row');
       var slaChecks = document.querySelectorAll('[data-filter-sla]');
       var modelChecks = document.querySelectorAll('[data-filter-model]');
       var modeChecks = document.querySelectorAll('[data-filter-mode]');
@@ -175,22 +168,22 @@
         });
 
         grid.innerHTML = sorted.map(function (s) {
-          return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">' +
+          return '<article class="vl-card-hover bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">' +
             '<div class="flex flex-col gap-gutter-md">' +
               '<div class="flex items-start justify-between gap-3">' +
                 '<div class="flex items-center gap-3">' +
-                  '<img src="' + s.image + '" alt="' + window.VerveApp.escapeHtml(s.key) + '" class="w-14 h-14 rounded bg-light-surface-container-low border border-light-outline-variant object-contain p-1 shrink-0">' +
+                  '<img src="' + s.image + '" alt="' + App.escapeHtml(s.key) + '" class="w-14 h-14 rounded bg-light-surface-container-low border border-light-outline-variant object-contain p-1 shrink-0">' +
                   '<div>' +
-                    '<span class="inline-block font-label text-label-sm text-light-primary bg-light-surface-container-low border border-light-outline-variant px-2 py-0.5 rounded-sm mb-1">' + window.VerveApp.escapeHtml(s.serviceTitle) + '</span>' +
-                    '<h3 class="font-title text-title-lg text-light-on-surface leading-snug">' + window.VerveApp.escapeHtml(s.key) + '</h3>' +
+                    '<span class="inline-block font-label text-label-sm text-light-primary bg-light-surface-container-low border border-light-outline-variant px-2 py-0.5 rounded-sm mb-1">' + App.escapeHtml(s.serviceTitle) + '</span>' +
+                    '<h3 class="font-title text-title-lg text-light-on-surface leading-snug">' + App.escapeHtml(s.key) + '</h3>' +
                   '</div>' +
                 '</div>' +
-                '<span class="font-mono text-mono-md text-light-secondary shrink-0">' + window.VerveApp.escapeHtml(s.sla) + '</span>' +
+                '<span class="font-mono text-mono-md text-light-secondary shrink-0">' + App.escapeHtml(s.sla) + '</span>' +
               '</div>' +
-              '<p class="font-body text-body-md text-light-on-surface-variant">' + window.VerveApp.escapeHtml(s.desc) + '</p>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant">' + App.escapeHtml(s.desc) + '</p>' +
             '</div>' +
             '<footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">' +
-              '<span class="font-mono text-mono-md text-light-on-surface font-semibold">' + window.VerveApp.escapeHtml(s.priceLabel) + '</span>' +
+              '<span class="font-mono text-mono-md text-light-on-surface font-semibold">' + App.escapeHtml(s.priceLabel) + '</span>' +
               '<div class="flex items-center gap-2">' +
                 '<button type="button" data-add-sub="' + s.id + '" class="px-2.5 py-1.5 rounded border border-light-primary text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">+ Bundle</button>' +
                 '<a href="' + s.detailUrl + '" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Book →</a>' +
@@ -202,7 +195,7 @@
         grid.querySelectorAll('[data-add-sub]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var item = allSubservices.find(function (x) { return x.id === btn.getAttribute('data-add-sub'); });
-            if (item) window.VerveApp.addToBundle({ id: item.id, title: item.key, service: item.serviceTitle, pillar: item.parent, price: item.price, sla: item.sla }, true);
+            if (item) App.addToBundle({ id: item.id, title: item.key, service: item.serviceTitle, pillar: item.parent, price: item.price, sla: item.sla }, true);
           });
         });
 
@@ -231,31 +224,27 @@
         renderCards(filtered);
       }
 
-      function syncQuickUI() {
-        quickButtons.forEach(function (b) {
-          var active = b.getAttribute('data-quick-filter') === activeQuick;
-          b.className = active
-            ? 'px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm'
-            : 'px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm';
+      function renderQuickPills(services) {
+        var pills = [{ key: 'all', label: 'All (' + allSubservices.length + ')' }].concat((services || []).map(function (s) { return { key: s.key, label: s.shortTitle || s.title }; }));
+        filterRow.innerHTML = pills.map(function (p) {
+          var on = p.key === activeQuick;
+          return '<button type="button" data-quick-filter="' + p.key + '" class="' + (on ? 'px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm' : 'px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm') + '">' + App.escapeHtml(p.label) + '</button>';
+        }).join('');
+        filterRow.querySelectorAll('[data-quick-filter]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            activeQuick = b.getAttribute('data-quick-filter');
+            renderQuickPills(services);
+            applyFilters();
+          });
         });
       }
 
-      window.VerveApp.getCatalog().then(function (cat) {
+      App.getCatalog().then(function (cat) {
         (cat.services || []).forEach(function (svc) {
-          (svc.subservices || []).forEach(function (sub) {
-            allSubservices.push(Object.assign({}, sub, { serviceTitle: svc.title }));
-          });
+          (svc.subservices || []).forEach(function (sub) { allSubservices.push(Object.assign({}, sub, { serviceTitle: svc.title })); });
         });
-        syncQuickUI();
+        renderQuickPills(cat.services);
         applyFilters();
-      });
-
-      quickButtons.forEach(function (b) {
-        b.addEventListener('click', function () {
-          activeQuick = b.getAttribute('data-quick-filter');
-          syncQuickUI();
-          applyFilters();
-        });
       });
 
       function resetAll() {
@@ -264,7 +253,7 @@
         slaChecks.forEach(function (c) { c.checked = false; });
         modelChecks.forEach(function (c) { c.checked = false; });
         modeChecks.forEach(function (c) { c.checked = false; });
-        syncQuickUI();
+        App.getCatalog().then(function (cat) { renderQuickPills(cat.services); });
         applyFilters();
       }
 

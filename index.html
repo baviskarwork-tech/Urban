@@ -3,39 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hisaab &amp; Build — All Screens</title>
+  <title>ARVIX — All 8 Services &amp; Screens</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/arvix-logo.svg">
   <style>
-    :root{color-scheme:light;--ink:#1F1815;--muted:#705d56;--paper:#fff8f6;--card:#fff;--line:#dec0b8;--terra:#9A3412;--green:#1F5E4B}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:0 auto;padding:48px 24px}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,5vw,3.5rem);margin:0 0 12px}p{color:var(--muted)}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:36px}.badge{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--green);background:#fff}.group{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{display:block;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}.card:hover{border-color:var(--terra);transform:translateY(-1px)}.card strong{display:block}.card span{color:var(--muted);font-size:14px}.api{font:13px/1.5 ui-monospace,monospace;background:#1F1815;color:#ffece7;padding:18px;border-radius:12px;overflow:auto}footer{margin-top:40px;color:var(--muted);font-size:14px}
+    :root{color-scheme:light;--ink:#0F172A;--muted:#475569;--paper:#F8FAFC;--card:#FFFFFF;--line:#CBD5E1;--navy:#0B2545;--gold:#C68B2C;--green:#15803D}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+    main{max-width:1080px;margin:0 auto;padding:48px 24px}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 8px}p{color:var(--muted)}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:36px}
+    .brand{display:flex;align-items:center;gap:14px}.brand img{width:54px;height:54px;border-radius:10px}
+    .badge{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--green);background:#fff;font-weight:600}
+    .group{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .card{display:block;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
+    .card:hover{border-color:var(--gold);transform:translateY(-1px)}.card strong{display:block;color:var(--navy)}.card span{color:var(--muted);font-size:14px}
+    .api{font:13px/1.5 ui-monospace,monospace;background:#0B2545;color:#F8FAFC;padding:18px;border-radius:12px;overflow:auto}
+    footer{margin-top:40px;color:var(--muted);font-size:14px}
   </style>
 </head>
 <body><main>
-  <div class="top"><div><h1>Hisaab &amp; Build</h1><p>Full 4-pillar end-to-end preview across Desktop, Mobile, Portals &amp; Admin.</p></div><div id="api-status" class="badge">Checking local API…</div></div>
-  <section class="group"><h2>Web screens</h2><div class="grid">
-    <a class="card" href="/dashboard_page/code.html"><strong>Dashboard</strong><span>Spotlight, Services, Promise, 2-Way Portfolio, Map &amp; Mega-Footer</span></a>
-    <a class="card" href="/explore_services/code.html"><strong>Explore services</strong><span>All 12 sub-services + Bundle Cart + Filters</span></a>
-    <a class="card" href="/graphic_design_service_detail/code.html"><strong>Digital Marketing &amp; Design</strong><span>Packages, Specialist Select, Coupon &amp; Bundle</span></a>
-    <a class="card" href="/itr_gst_return_service_detail/code.html"><strong>Tax, GST &amp; Accounting</strong><span>ITR/GST/TDS tiers, Specialist Select &amp; Coupon</span></a>
-    <a class="card" href="/material_trading_service_detail/code.html"><strong>Material Trading &amp; Supply</strong><span>Metals, packaging &amp; supply contracts</span></a>
-    <a class="card" href="/project_engineering_service_detail/code.html"><strong>Project Engineering</strong><span>BOQ, Site Execution &amp; QA Audits</span></a>
-    <a class="card" href="/order_confirmation_tracking/code.html"><strong>Order tracking</strong><span>Live lookup, file uploads &amp; GST invoice</span></a>
-    <a class="card" href="/user_portfolio_page/code.html"><strong>Portfolio</strong><span>8 Option-1 specialists + direct Book CTA</span></a>
+  <div class="top">
+    <div class="brand">
+      <img src="/assets/arvix-logo.svg" alt="ARVIX">
+      <div><h1>ARVIX Consultancy</h1><p>Business Solutions. Professional Growth. — 8-Service Directory &amp; Preview Gallery.</p></div>
+    </div>
+    <div id="api-status" class="badge">Checking local API…</div>
+  </div>
+  <section class="group"><h2>Core Web Screens</h2><div class="grid">
+    <a class="card" href="/dashboard_page/code.html"><strong>Dashboard</strong><span>Banner Hero, 8 Services Grid, Spotlights, Portfolio &amp; Mega-Footer</span></a>
+    <a class="card" href="/explore_services/code.html"><strong>Explore All 24 Sub-Services</strong><span>Category filters, Bundle Cart &amp; instant checkout</span></a>
+    <a class="card" href="/user_portfolio_page/code.html"><strong>Portfolio &amp; Practice Leads</strong><span>8 specialists across all 8 services + direct booking</span></a>
+    <a class="card" href="/order_confirmation_tracking/code.html"><strong>Order Tracking</strong><span>Live #ARV-2026-0418 lookup, uploads &amp; GST invoice</span></a>
+  </div></section>
+  <section class="group"><h2>All 8 Service Detail Pages</h2><div class="grid">
+    <a class="card" href="/service-detail/digital-marketing"><strong>1. Digital Marketing &amp; Social Media</strong><span>Social Media, Performance Ads &amp; SEO</span></a>
+    <a class="card" href="/service-detail/hr-recruitment"><strong>2. HR &amp; Recruitment Support</strong><span>Talent Hiring, Onboarding &amp; Payroll</span></a>
+    <a class="card" href="/service-detail/accounts-documentation"><strong>3. Accounts &amp; Documentation</strong><span>GST &amp; Ledger, ITR &amp; Statutory Audits</span></a>
+    <a class="card" href="/service-detail/purchase-procurement"><strong>4. Purchase &amp; Procurement</strong><span>Vendor RFQ, PO Control &amp; Rate Contracts</span></a>
+    <a class="card" href="/service-detail/admin-operations"><strong>5. Admin &amp; Business Operations</strong><span>Daily Ops Desk, Facility &amp; Inventory</span></a>
+    <a class="card" href="/service-detail/client-vendor-mgmt"><strong>6. Client &amp; Vendor Management</strong><span>Vendor SLAs, CRM &amp; Payables Coordination</span></a>
+    <a class="card" href="/service-detail/business-consultancy"><strong>7. Business Process &amp; Mgmt</strong><span>Workflow Redesign, Growth &amp; Governance</span></a>
+    <a class="card" href="/service-detail/branding-creative"><strong>8. Branding &amp; Creative Services</strong><span>Brand Identity, Packaging &amp; Decks</span></a>
   </div></section>
   <section class="group"><h2>Portals &amp; Onboarding</h2><div class="grid">
     <a class="card" href="/portal"><strong>Client Portal</strong><span>OTP sign in, Order history &amp; invoices</span></a>
-    <a class="card" href="/admin"><strong>Advisor Admin</strong><span>Order queue, stage updates &amp; partner leads</span></a>
-    <a class="card" href="/join-us"><strong>Partner Onboarding</strong><span>Register as Specialist or Material Supplier</span></a>
+    <a class="card" href="/admin"><strong>ARVIX Admin Workspace</strong><span>Order queue, stage updates &amp; partner leads</span></a>
+    <a class="card" href="/join-us"><strong>Partner Onboarding</strong><span>Register as Consultant or Vendor Partner</span></a>
   </div></section>
-  <section class="group"><h2>Mobile screens</h2><div class="grid">
-    <a class="card" href="/dashboard_mobile/code.html"><strong>Dashboard mobile</strong><span>Full mobile landing + Bundle Cart</span></a>
-    <a class="card" href="/explore_services_mobile/code.html"><strong>Explore services mobile</strong><span>All 12 mobile services</span></a>
-    <a class="card" href="/graphic_design_detail_mobile/code.html"><strong>Digital Marketing mobile</strong><span>Mobile booking + coupons</span></a>
-    <a class="card" href="/itr_gst_return_detail_mobile/code.html"><strong>Tax, GST &amp; Accounting mobile</strong><span>Mobile ITR/GST booking</span></a>
-    <a class="card" href="/material_trading_detail_mobile/code.html"><strong>Material trading mobile</strong><span>Mobile trading booking</span></a>
-    <a class="card" href="/project_engineering_detail_mobile/code.html"><strong>Project Engineering mobile</strong><span>Mobile BOQ/Site booking</span></a>
-    <a class="card" href="/order_tracking_mobile/code.html"><strong>Order tracking mobile</strong><span>Mobile order lookup &amp; uploads</span></a>
-    <a class="card" href="/user_portfolio_mobile/code.html"><strong>Portfolio mobile</strong><span>8 specialists + Book with User</span></a>
+  <section class="group"><h2>Mobile Screens</h2><div class="grid">
+    <a class="card" href="/dashboard_mobile/code.html"><strong>Dashboard Mobile</strong><span>Full mobile landing + Bundle Cart</span></a>
+    <a class="card" href="/explore_services_mobile/code.html"><strong>Explore Mobile</strong><span>All 24 mobile sub-services</span></a>
+    <a class="card" href="/service-detail-mobile/hr-recruitment"><strong>Service Detail Mobile</strong><span>Dynamic 8-service mobile booking</span></a>
+    <a class="card" href="/order_tracking_mobile/code.html"><strong>Order Tracking Mobile</strong><span>Mobile order lookup &amp; uploads</span></a>
+    <a class="card" href="/user_portfolio_mobile/code.html"><strong>Portfolio Mobile</strong><span>8 specialists + Book with Lead</span></a>
   </div></section>
-  <section class="group"><h2>Backend endpoints</h2><div id="api-info" class="api">GET /api/health, GET /api/catalog, POST /api/coupons/validate<br>GET/POST /api/requests, GET/PATCH /api/requests/:id, POST /api/requests/:id/files<br>POST /api/auth/request-otp, POST /api/auth/verify-otp, POST/GET /api/partners</div></section>
+  <section class="group"><h2>Backend Endpoints</h2><div id="api-info" class="api">GET /api/health, GET /api/catalog, POST /api/coupons/validate<br>GET/POST /api/requests, GET/PATCH /api/requests/:id, POST /api/requests/:id/files<br>POST /api/auth/request-otp, POST /api/auth/verify-otp, POST/GET /api/partners</div></section>
   <footer>Local app stores catalog in data/catalog.json, orders in data/orders.json, and uploaded assets under data/uploads/.</footer>
 </main><script>
 fetch('/api/health').then(r=>r.json()).then(data=>{document.getElementById('api-status').textContent='API '+data.status;}).catch(()=>{document.getElementById('api-status').textContent='API unavailable';});

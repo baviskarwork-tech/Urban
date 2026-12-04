@@ -1,4 +1,4 @@
-package in.hisaabandbuild.app;
+package in.arvixconsultancy.app;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -117,6 +117,8 @@ public class MainActivity extends Activity {
         else if ("/admin".equals(p)) p = "/admin_portal/code.html";
         else if ("/join-us".equals(p)) p = "/partner_onboarding/code.html";
         else if ("/portal".equals(p)) p = "/client_portal/code.html";
+        else if (p.startsWith("/service-detail/")) p = "/service_detail_dynamic/code.html";
+        else if (p.startsWith("/service-detail-mobile/")) p = "/service_detail_mobile_dynamic/code.html";
         else {
             String[] parts = p.split("/");
             if (parts.length > 0) {

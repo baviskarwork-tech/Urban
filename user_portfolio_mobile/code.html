@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio &amp; Specialists Mobile — Hisaab &amp; Build</title>
+  <title>Consultant Portfolio Mobile — ARVIX</title>
+  <link rel="manifest" href="/manifest.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -10,16 +11,15 @@
       theme: {
         extend: {
           colors: {
-            'accent-amber': '#D97706', 'light-primary': '#9A3412', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#7C2D12',
-            'light-secondary': '#1F5E4B', 'light-secondary-container': '#D1FAE5',
-            'light-tertiary': '#0B556E', 'light-on-tertiary-container': '#E0F2FE',
-            'light-surface': '#FCF8F5', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F9F1EC',
-            'light-on-surface': '#1F1815', 'light-on-surface-variant': '#5E4D47', 'light-outline-variant': '#E5D3CB',
+            'light-primary': '#0B2545', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#13315C',
+            'light-secondary': '#15803D', 'light-secondary-container': '#DCFCE7',
+            'light-surface': '#F8FAFC', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F1F5F9',
+            'light-on-surface': '#0F172A', 'light-on-surface-variant': '#475569', 'light-outline-variant': '#CBD5E1',
           },
           borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'full': '9999px' },
           spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px' },
           fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'label': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
-          fontSize: { 'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '600' }], 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
+          fontSize: { 'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-sm': ['13px', { lineHeight: '18px' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }] },
         },
       },
     };
@@ -29,9 +29,9 @@
   <link rel="stylesheet" href="/assets/verve-theme.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="max-w-md mx-auto min-h-screen flex flex-col pb-24">
+  <div id="top" class="max-w-md mx-auto min-h-screen flex flex-col pb-24">
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2"><img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-8 h-8 rounded"><span class="font-title text-title-md">Specialist Portfolio</span></div>
+      <div class="flex items-center gap-2"><img src="/assets/arvix-logo.svg" alt="ARVIX" class="w-8 h-8 rounded"><span class="font-title text-title-md">ARVIX Consultants</span></div>
       <div class="flex items-center gap-1.5">
         <button type="button" data-theme-toggle class="p-1.5 rounded border border-light-outline-variant"><span data-theme-icon class="material-symbols-outlined text-title-md">dark_mode</span></button>
         <button type="button" data-bundle-open class="relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-label-sm">
@@ -45,26 +45,26 @@
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center gap-3">
         <img src="/assets/advisor-rohan.jpg" alt="Rohan Kulkarni" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant shrink-0">
         <div>
-          <h1 class="font-headline text-title-md">8 Verified Specialists</h1>
-          <p class="text-body-sm text-light-on-surface-variant">Book directly with Marketing, Tax/GST, Trading, or Engineering leads.</p>
+          <h1 class="font-headline text-title-md">8 ARVIX Practice Leads</h1>
+          <p class="text-body-sm text-light-on-surface-variant">One specialist per consultancy pillar—book directly.</p>
         </div>
       </section>
 
       <div class="flex gap-1.5 overflow-x-auto pb-1">
         <button type="button" data-user-filter="all" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-label-sm shrink-0">All (8)</button>
-        <button type="button" data-user-filter="marketing-design" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">Design &amp; Ads</button>
-        <button type="button" data-user-filter="tax-gst" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">Tax &amp; GST</button>
-        <button type="button" data-user-filter="trading" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">Trading</button>
-        <button type="button" data-user-filter="engineering" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">Engineering</button>
+        <button type="button" data-user-filter="marketing-brand" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">Marketing &amp; Brand</button>
+        <button type="button" data-user-filter="hr-accounts" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">HR &amp; Accounts</button>
+        <button type="button" data-user-filter="procurement-vendor" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">Procurement &amp; Vendor</button>
+        <button type="button" data-user-filter="ops-consultancy" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-sm shrink-0">Ops &amp; Consultancy</button>
       </div>
 
       <div id="portfolio-users-grid" class="flex flex-col gap-3"></div>
     </main>
 
     <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
-      <a href="../dashboard-mobile/DashboardMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">home</span><span class="text-label-sm">Home</span></a>
-      <a href="../explore-mobile/ExploreServicesMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">grid_view</span><span class="text-label-sm">Explore</span></a>
-      <a href="../orders-mobile/OrderTrackingMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">receipt_long</span><span class="text-label-sm">Orders</span></a>
+      <a href="/dashboard-mobile/DashboardMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">home</span><span class="text-label-sm">Home</span></a>
+      <a href="/explore-mobile/ExploreServicesMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">grid_view</span><span class="text-label-sm">Explore</span></a>
+      <a href="/orders-mobile/OrderTrackingMobile.html" class="flex flex-col items-center py-1 text-light-on-surface-variant"><span class="material-symbols-outlined">receipt_long</span><span class="text-label-sm">Orders</span></a>
       <a href="#top" aria-current="page" class="flex flex-col items-center py-1 text-light-primary"><span class="material-symbols-outlined">person</span><span class="text-label-sm">Portfolio</span></a>
     </nav>
   </div>
@@ -72,6 +72,7 @@
   <script src="/assets/verve-app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      var App = window.VerveApp;
       var grid = document.getElementById('portfolio-users-grid');
       var filterBtns = document.querySelectorAll('[data-user-filter]');
       var activeFilter = 'all';
@@ -83,26 +84,26 @@
           return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2">' +
             '<div class="flex items-start justify-between gap-2">' +
               '<div class="flex items-center gap-2.5">' +
-                '<img src="' + u.avatar + '" alt="' + window.VerveApp.escapeHtml(u.name) + '" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0">' +
-                '<div><h2 class="font-title text-title-md leading-tight">' + window.VerveApp.escapeHtml(u.name) + '</h2>' +
-                '<span class="text-label-sm text-light-primary block">' + window.VerveApp.escapeHtml(u.position) + '</span></div>' +
+                '<img src="' + u.avatar + '" alt="' + App.escapeHtml(u.name) + '" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0">' +
+                '<div><h2 class="font-title text-title-md leading-tight">' + App.escapeHtml(u.name) + '</h2>' +
+                '<span class="text-label-sm text-[#A16207] block">' + App.escapeHtml(u.position) + '</span></div>' +
               '</div>' +
-              '<span class="text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant shrink-0">' + window.VerveApp.escapeHtml(u.badge) + '</span>' +
+              '<span class="text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant shrink-0">' + App.escapeHtml(u.badge) + '</span>' +
             '</div>' +
-            '<p class="text-body-sm text-light-on-surface-variant">' + window.VerveApp.escapeHtml(u.spec) + '</p>' +
+            '<p class="text-body-sm text-light-on-surface-variant">' + App.escapeHtml(u.spec) + '</p>' +
             '<blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded p-2.5 text-body-sm">' +
-              '<div class="flex justify-between text-label-sm mb-0.5"><span class="text-light-secondary">Feedback</span><span class="font-mono text-accent-amber">★ ' + u.rating + '</span></div>' +
-              '<p>' + window.VerveApp.escapeHtml(u.quote) + ' — ' + window.VerveApp.escapeHtml(u.reviewer) + '</p>' +
+              '<div class="flex justify-between text-label-sm mb-0.5"><span class="text-light-secondary">Feedback</span><span class="font-mono text-[#C68B2C]">★ ' + u.rating + '</span></div>' +
+              '<p>' + App.escapeHtml(u.quote) + ' — ' + App.escapeHtml(u.reviewer) + '</p>' +
             '</blockquote>' +
             '<div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">' +
-              '<span class="font-mono text-label-sm">' + window.VerveApp.escapeHtml(u.couponHint) + '</span>' +
-              '<a href="' + u.mobileDetailUrl + '&coupon=' + encodeURIComponent(u.couponHint) + '" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-label-sm">Book with ' + window.VerveApp.escapeHtml(u.firstName) + ' →</a>' +
+              '<span class="font-mono text-label-sm">' + App.escapeHtml(u.couponHint) + '</span>' +
+              '<a href="' + u.mobileDetailUrl + '&coupon=' + encodeURIComponent(u.couponHint) + '" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-label-sm">Book with ' + App.escapeHtml(u.firstName) + ' →</a>' +
             '</div>' +
           '</article>';
         }).join('');
       }
 
-      window.VerveApp.getCatalog().then(function (cat) {
+      App.getCatalog().then(function (cat) {
         specialists = cat.specialists || [];
         renderUsers();
       });

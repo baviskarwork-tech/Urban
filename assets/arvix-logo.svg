@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="ARVIX logo">
+  <defs>
+    <linearGradient id="arvixGold" x1="16" y1="36" x2="40" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A86D19"/>
+      <stop offset="55%" stop-color="#C68B2C"/>
+      <stop offset="100%" stop-color="#E5B34B"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Left & Apex Navy A Leg -->
+  <path d="M12.5 37L24 10L29.2 22.2L24.2 24.4L22.3 19.6L17.4 37H12.5Z" fill="#0B2545"/>
+  <!-- Right Gold Leg -->
+  <path d="M27.6 28.4L32.8 25.8L37 37H31.8L27.6 28.4Z" fill="url(#arvixGold)"/>
+  <!-- Upward Gold Growth Swoosh Arrow -->
+  <path d="M11 29.8C16.5 32.8 26.8 29.2 35.8 18.8L32.2 16.8L41.8 12.2L39.6 22.4L36.8 19.8C27.5 31.4 16.5 35.8 10.6 32.2C9.6 31.6 9.8 29.2 11 29.8Z" fill="url(#arvixGold)"/>
+</svg>

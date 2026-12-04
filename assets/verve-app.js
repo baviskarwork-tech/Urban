@@ -5,12 +5,14 @@
   if (window.location.hostname === 'appassets.androidplatform.net' && typeof window.fetch === 'function') {
     (function () {
       var origFetch = window.fetch.bind(window);
-      var APK_ORDERS = 'hb_apk_orders_v1';
-      var APK_PARTNERS = 'hb_apk_partners_v1';
+      var APK_ORDERS = 'arvix_apk_orders_v1';
+      var APK_PARTNERS = 'arvix_apk_partners_v1';
       var COUPONS = {
+        ARVIX10: { type: 'percent', value: 10, max: 2000, min: 1000, minItems: 1, label: '10% off first booking (up to ₹2,000)' },
         WELCOME10: { type: 'percent', value: 10, max: 2000, min: 1000, minItems: 1, label: '10% off first booking (up to ₹2,000)' },
         BUNDLE15: { type: 'percent', value: 15, max: 4500, min: 10000, minItems: 2, label: '15% off bundles above ₹10,000' },
-        GSTPRO500: { type: 'flat', value: 500, max: 500, min: 1499, pillars: ['tax-gst-accounting'], minItems: 1, label: 'Flat ₹500 off Tax & GST' },
+        ACCOUNTS500: { type: 'flat', value: 500, max: 500, min: 1499, pillars: ['accounts-documentation'], minItems: 1, label: 'Flat ₹500 off Accounts & Documentation' },
+        GSTPRO500: { type: 'flat', value: 500, max: 500, min: 1499, pillars: ['accounts-documentation', 'tax-gst-accounting'], minItems: 1, label: 'Flat ₹500 off Accounts & Compliance' },
         KISHOR5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Kishor Gaikwad' },
         HARSHAD5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Harshad Borse' },
         SAGAR5: { type: 'percent', value: 5, max: 1500, min: 1000, minItems: 1, label: '5% referral off via Sagar Baviskar' },
@@ -35,13 +37,13 @@
           if (raw) return JSON.parse(raw);
         } catch (e) {}
         var seed = [{
-          id: 'req_demo_0418', orderNumber: 'HB-2026-0418', type: 'booking',
+          id: 'req_demo_0418', orderNumber: 'ARV-2026-0418', type: 'booking',
           email: 'aarav@northstarstudio.in', name: 'Aarav Mehta', location: 'pune',
-          service: 'Digital Marketing — Graphic Design & Packaging', tier: 'Campaign Creative Pack',
-          specialist: 'Kishor Gaikwad', items: [{ id: 'graphic-design', title: 'Campaign Creative Pack', service: 'Digital Marketing', pillar: 'digital-marketing', price: 6500, qty: 1 }],
-          subtotal: 6500, bundleDiscount: 0, couponCode: '', couponDiscount: 0, taxableAmount: 6500, gstAmount: 1170, totalPayable: 7670,
+          service: 'Accounts & Documentation Support — Monthly GST & Ledger', tier: 'Monthly GST & Ledger',
+          specialist: 'Sagar Baviskar', items: [{ id: 'gst-retainer', title: 'Monthly GST & Ledger', service: 'Accounts & Documentation Support', pillar: 'accounts-documentation', price: 3999, qty: 1 }],
+          subtotal: 3999, bundleDiscount: 0, couponCode: '', couponDiscount: 0, taxableAmount: 3999, gstAmount: 720, totalPayable: 4719,
           stageIndex: 2, statusLabel: STAGES[1], paymentStatus: 'pending', receiptNumber: '',
-          files: [{ name: 'northstar-logo-pack.svg', demo: true }], createdAt: new Date().toISOString()
+          files: [{ name: 'northstar-gst-checklist.pdf', demo: true }], createdAt: new Date().toISOString()
         }];
         try { localStorage.setItem(APK_ORDERS, JSON.stringify(seed)); } catch (e) {}
         return seed;
@@ -67,7 +69,7 @@
           if (!rule) err = 'Coupon "' + c + '" is not recognized.';
           else if (sub < rule.min) err = 'Minimum order ₹' + rule.min + ' required.';
           else if (rule.minItems > 1 && list.length < rule.minItems) err = 'Applies to bundles with ' + rule.minItems + '+ services.';
-          else if (rule.pillars && list.length && !list.some(function (i) { return rule.pillars.indexOf(i.pillar) !== -1; })) err = 'Applies only to Tax & GST plans.';
+          else if (rule.pillars && list.length && !list.some(function (i) { return rule.pillars.indexOf(i.pillar) !== -1; })) err = 'Applies only to Accounts & Documentation plans.';
           else cDisc = Math.min(afterB, rule.max, rule.type === 'flat' ? rule.value : Math.round(afterB * rule.value / 100));
         }
         var taxBase = Math.max(0, afterB - cDisc);
@@ -83,7 +85,7 @@
         var body = {};
         try { body = init && init.body ? JSON.parse(init.body) : {}; } catch (e) {}
 
-        if (path === '/api/health') return jsonRes({ status: 'ok', service: 'hisaab-build-android' });
+        if (path === '/api/health') return jsonRes({ status: 'ok', service: 'arvix-consultancy-android' });
         if (path === '/api/catalog') return origFetch('/data/catalog.json');
         if (path === '/api/coupons/validate' && method === 'POST') {
           var p = priceItems(body.items, body.subtotal, body.code || body.couponCode);
@@ -92,8 +94,8 @@
         }
         if (path === '/api/auth/request-otp') return jsonRes({ ok: true, identifier: body.email, devOtp: '482910' });
         if (path === '/api/auth/verify-otp') {
-          var isAdmin = body.passkey === 'HB-ADMIN-2026' || body.passkey === 'VL-ADMIN-2026';
-          return jsonRes({ ok: true, token: 'apk_local_token', email: body.email || 'admin@hisaabandbuild.in', role: isAdmin ? 'admin' : 'client' });
+          var isAdmin = body.passkey === 'ARVIX-ADMIN-2026' || body.passkey === 'HB-ADMIN-2026' || body.passkey === 'VL-ADMIN-2026';
+          return jsonRes({ ok: true, token: 'apk_local_token', email: body.email || 'admin@arvixconsultancy.in', role: isAdmin ? 'admin' : 'client' });
         }
         if (path === '/api/auth/logout') return jsonRes({ ok: true });
         if (path === '/api/partners' && method === 'POST') {
@@ -117,7 +119,7 @@
           if (body.couponCode && pr.couponError) return jsonRes({ error: pr.couponError }, 400);
           var seq = String(orders.length + 419).padStart(4, '0');
           var rec = {
-            id: 'req_' + Date.now().toString(36), orderNumber: 'HB-2026-' + seq,
+            id: 'req_' + Date.now().toString(36), orderNumber: 'ARV-2026-' + seq,
             type: body.type || 'booking', email: body.email || '', name: body.name || '',
             service: body.service || items.map(function (i) { return i.title; }).join(' + '),
             tier: body.tier || items[0].title, specialist: body.specialist || 'Any Available Specialist',
@@ -144,7 +146,7 @@
         if (mId) {
           var ords = getOrders();
           var rawLk = decodeURIComponent(mId[1]).toLowerCase();
-          var idLk = (rawLk === 'hb-2026-0418' || rawLk === 'vl-2026-0418') ? 'req_demo_0418' : rawLk;
+          var idLk = (rawLk === 'arv-2026-0418' || rawLk === 'hb-2026-0418' || rawLk === 'vl-2026-0418') ? 'req_demo_0418' : rawLk;
           var pos = ords.findIndex(function (o) { return o.id.toLowerCase() === idLk || (o.orderNumber || '').toLowerCase() === idLk; });
           if (pos === -1) return jsonRes({ error: 'Order not found' }, 404);
           if (method === 'PATCH') {
@@ -433,7 +435,7 @@
       '<form id="vl-bundle-checkout-form" class="flex flex-col gap-2">' +
         '<input id="vl-bundle-name" type="text" required placeholder="Full name" value="' + escapeHtml(sess ? sess.email.split('@')[0] : '') + '" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm">' +
         '<input id="vl-bundle-email" type="email" required placeholder="Work email" value="' + escapeHtml(sess ? sess.email : '') + '" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm">' +
-        '<textarea id="vl-bundle-notes" rows="2" placeholder="Project or GST/material notes..." class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm"></textarea>' +
+        '<textarea id="vl-bundle-notes" rows="2" placeholder="Scope, company, or compliance notes..." class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm"></textarea>' +
         '<div id="vl-bundle-status" class="hidden rounded p-2 bg-light-secondary-container text-body-sm flex items-center justify-between gap-2"></div>' +
         '<button type="submit" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Confirm Bundle Order</button>' +
       '</form>';
@@ -910,7 +912,7 @@
       if (numEl) numEl.textContent = 'Order #' + (rec.orderNumber || rec.id);
       if (pillEl) pillEl.textContent = rec.statusLabel || 'Request Logged';
       if (headingEl) headingEl.textContent = rec.tier || rec.service || 'Service Request';
-      if (metaEl) metaEl.textContent = (rec.service || 'Advisory') + ' • Specialist: ' + (rec.specialist || 'Rohan Kulkarni') + ' • ' + rec.email;
+      if (metaEl) metaEl.textContent = (rec.service || 'Consultancy') + ' • Specialist: ' + (rec.specialist || 'ARVIX Advisory Desk') + ' • ' + rec.email;
 
       if (itemsList) {
         var lineItems = rec.items && rec.items.length ? rec.items : [{ title: rec.tier || rec.service, specialist: rec.specialist, price: rec.subtotal || 0, qty: 1 }];
@@ -970,7 +972,7 @@
     }
 
     function loadOrder(idOrNum) {
-      var target = idOrNum || 'HB-2026-0418';
+      var target = idOrNum || 'ARV-2026-0418';
       fetch('/api/requests/' + encodeURIComponent(target))
         .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error); return d; }); })
         .then(function (d) { renderOrder(d.request); })
@@ -1019,7 +1021,7 @@
       printBtn.addEventListener('click', function () { window.print(); });
     }
 
-    loadOrder(params.get('id') || 'HB-2026-0418');
+    loadOrder(params.get('id') || 'ARV-2026-0418');
   }
 
   window.VerveApp = {

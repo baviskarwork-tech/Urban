@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advisor &amp; Admin Workspace — Hisaab &amp; Build</title>
+  <title>ARVIX Admin Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/arvix-logo.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -10,9 +11,9 @@
       theme: {
         extend: {
           colors: {
-            'light-primary': '#9A3412', 'light-on-primary': '#FFFFFF', 'light-secondary': '#1F5E4B', 'light-secondary-container': '#D1FAE5',
-            'light-surface': '#FCF8F5', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F9F1EC',
-            'light-on-surface': '#1F1815', 'light-on-surface-variant': '#5E4D47', 'light-outline-variant': '#E5D3CB',
+            'light-primary': '#0B2545', 'light-on-primary': '#FFFFFF', 'light-secondary': '#15803D', 'light-secondary-container': '#DCFCE7',
+            'light-surface': '#F8FAFC', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F1F5F9',
+            'light-on-surface': '#0F172A', 'light-on-surface-variant': '#475569', 'light-outline-variant': '#CBD5E1',
           },
           fontFamily: { 'headline': ['"Outfit"', 'sans-serif'], 'title': ['"Outfit"', 'sans-serif'], 'body': ['"Public Sans"', 'sans-serif'], 'mono': ['"Roboto Mono"', 'monospace'] },
         },
@@ -27,7 +28,7 @@
   <div class="min-h-screen flex flex-col">
     <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-3">
-        <a href="/dashboard/DashboardPage.html" class="flex items-center gap-2"><img src="/assets/hisaab-build-logo.svg" alt="Hisaab &amp; Build" class="w-8 h-8 rounded"><span class="font-title text-lg">Advisor &amp; Admin Workspace</span></a>
+        <a href="/dashboard/DashboardPage.html" class="flex items-center gap-2"><img src="/assets/arvix-logo.svg" alt="ARVIX" class="w-8 h-8 rounded"><span class="font-title text-lg">ARVIX Admin Workspace</span></a>
         <div class="flex items-center gap-2">
           <button type="button" data-theme-toggle class="p-2 rounded border border-light-outline-variant"><span data-theme-icon class="material-symbols-outlined">dark_mode</span></button>
           <a href="/dashboard/DashboardPage.html" class="text-sm text-light-primary hover:underline">← Back to Website</a>
@@ -38,10 +39,10 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
       <!-- Admin Auth Gate -->
       <section id="admin-login-box" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 max-w-md mx-auto w-full flex flex-col gap-4">
-        <h1 class="font-headline text-2xl">Advisor Sign In</h1>
-        <p class="text-sm text-light-on-surface-variant">Unlock the full order, bundle, inquiry, and partner queue using local passkey <code class="font-mono bg-light-surface-container-low px-1.5 py-0.5 rounded">HB-ADMIN-2026</code>.</p>
+        <h1 class="font-headline text-2xl">Consultant Admin Sign In</h1>
+        <p class="text-sm text-light-on-surface-variant">Unlock the full order, bundle, inquiry, and partner queue using local passkey <code class="font-mono bg-light-surface-container-low px-1.5 py-0.5 rounded">ARVIX-ADMIN-2026</code>.</p>
         <form id="admin-login-form" class="flex flex-col gap-3">
-          <input id="admin-passkey" type="password" value="HB-ADMIN-2026" placeholder="Passkey (HB-ADMIN-2026)" class="px-3 py-2 rounded border border-light-outline-variant font-mono">
+          <input id="admin-passkey" type="password" value="ARVIX-ADMIN-2026" placeholder="Passkey (ARVIX-ADMIN-2026)" class="px-3 py-2 rounded border border-light-outline-variant font-mono">
           <button type="submit" class="py-2.5 rounded bg-light-primary text-light-on-primary font-semibold">Unlock Admin Queue</button>
         </form>
       </section>
@@ -51,7 +52,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
           <div><h1 class="font-headline text-2xl">Live Requests &amp; Orders</h1><p id="admin-stats" class="text-sm text-light-on-surface-variant"></p></div>
           <div class="flex gap-2">
-            <select id="admin-filter-spec" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-sm"><option value="all">All Specialists</option></select>
+            <select id="admin-filter-spec" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-sm"><option value="all">All Practice Leads</option></select>
             <button id="admin-refresh-btn" type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary text-sm font-semibold">Refresh</button>
           </div>
         </div>
@@ -59,7 +60,7 @@
         <div id="admin-orders-grid" class="grid grid-cols-1 gap-4"></div>
 
         <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
-          <h2 class="font-title text-lg">Partner / Supplier Applications</h2>
+          <h2 class="font-title text-lg">Consultant &amp; Vendor Partner Applications</h2>
           <div id="admin-partners-list" class="flex flex-col gap-2 text-sm"></div>
         </section>
       </div>
@@ -83,7 +84,7 @@
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
               '<div><span class="font-mono text-xs text-light-on-surface-variant">#' + App.escapeHtml(o.orderNumber || o.id) + ' • ' + App.escapeHtml(o.type) + '</span>' +
               '<h2 class="font-title text-lg">' + App.escapeHtml(o.tier || o.service) + '</h2>' +
-              '<p class="text-xs text-light-on-surface-variant">' + App.escapeHtml(o.email) + ' • Specialist: <strong>' + App.escapeHtml(o.specialist) + '</strong> • Files: ' + (o.files || []).length + '</p></div>' +
+              '<p class="text-xs text-light-on-surface-variant">' + App.escapeHtml(o.email) + ' • Lead: <strong>' + App.escapeHtml(o.specialist) + '</strong> • Files: ' + (o.files || []).length + '</p></div>' +
               '<div class="flex items-center gap-2">' +
                 '<select data-stage-update="' + App.escapeHtml(o.id) + '" class="px-2.5 py-1.5 rounded border border-light-outline-variant text-xs">' +
                   '<option value="1"' + (o.stageIndex === 1 ? ' selected' : '') + '>1. Request Logged</option>' +
